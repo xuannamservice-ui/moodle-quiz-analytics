@@ -1,0 +1,4 @@
+﻿scope,affirmative_students,student_course_memberships,no_course_log_students,no_in_scope_auto_graded_quiz_log_students,no_numeric_auto_grade_students,graded_students_without_linked_attempt,linked_students,no_pre_quiz_resource_view_among_linked_students,no_prior_grade_among_linked_students,no_page_transition_among_linked_students,student_course_memberships_with_all_in_scope_quizzes_graded,quiz_slots_without_grade_among_graded_memberships,quiz_slots_in_scope_among_graded_memberships
+all_courses,335,344,0,83,87,0,248,5,12,5,182,270,1752
+INT1319,214,214,0,87,91,0,123,5,12,5,66,257,984
+MUL13151,130,130,0,2,2,0,128,0,0,0,116,13,768

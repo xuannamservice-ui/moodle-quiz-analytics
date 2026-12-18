@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTIT Learning Analytics — Real Moodle Data & Multimodal Dashboard</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --orange: #ea580c;
+    --teal: #0d9488;
+    --red: #dc2626;
+    --amber-bg: #fffbeb;
+    --amber-border: #f59e0b;
+    --green-bg: #ecfdf5;
+    --green-border: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5;
+  }
+  header {
+    background: #ffffff; color: var(--ink); padding: 16px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 700; color: #0f172a; }
+  header p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+  .badge-real {
+    background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 10px;
+    border-radius: 6px; font-size: 12px; font-weight: 600;
+  }
+  nav.tabs {
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0 28px; display: flex; gap: 4px; overflow-x: auto;
+    position: sticky; top: 0; z-index: 10;
+  }
+  nav.tabs button {
+    border: none; background: transparent; padding: 14px 16px; cursor: pointer;
+    font-size: 13.5px; font-weight: 600; color: var(--muted);
+    border-bottom: 3px solid transparent; white-space: nowrap;
+  }
+  nav.tabs button.active { color: var(--blue); border-bottom-color: var(--blue); }
+  nav.tabs button:hover { color: var(--ink); }
+  main { max-width: 1340px; margin: 22px auto; padding: 0 24px 60px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi .val { font-size: 26px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+  .card .desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; font-weight: 600; color: #334155; font-size: 12px; }
+  tr:hover td { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill-blue { background: #dbeafe; color: #1d4ed8; }
+  .pill-orange { background: #ffedd5; color: #c2410c; }
+  .pill-green { background: #d1fae5; color: #047857; }
+  .pill-red { background: #fee2e2; color: #b91c1c; }
+  .pill-gray { background: #f1f5f9; color: #475569; }
+  .banner-warn {
+    background: var(--amber-bg); border: 1.5px solid var(--amber-border);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; color: #92400e;
+    font-size: 13.5px;
+  }
+  .banner-ok {
+    background: var(--green-bg); border: 1.5px solid var(--green-border);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; color: #065f46;
+    font-size: 13.5px;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px;
+  }
+  .controls label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .controls select, .controls input[type=text] {
+    padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #fff;
+  }
+  .btn {
+    background: var(--blue); color: #fff; border: none; border-radius: 8px;
+    padding: 8px 15px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; }
+  .fig-card img { width: 100%; border: 1px solid var(--border); border-radius: 8px; margin-top: 8px; }
+  .scroll-table { max-height: 440px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .upload-box {
+    border: 2px dashed #94a3b8; border-radius: 10px; padding: 18px; background: #f8fafc;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Moodle Quiz Analytics — INT1319 &amp; MUL13151</h1>
+    <p>Semester 1, 2025–2026 · Source: <code>aiservice2.ptit.edu.vn</code> · 2 courses (INT1319 &amp; MUL13151), N = 1,482 first attempts</p>
+  </div>
+  <span class="badge-real" id="hdr-badge">Local Inspection View</span>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="overview">Overview &amp; Sample Flow</button>
+  <button data-tab="explorer">Session Explorer</button>
+  <button data-tab="models">Models (RQ1–RQ3 &amp; Sensitivity)</button>
+  <button data-tab="figures">Figures (300 dpi)</button>
+  <button data-tab="checks">Data Checks &amp; Resampling</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="tab-panel active">
+    <div class="kpi-grid" id="kpi-overview"></div>
+
+    <div class="card">
+      <h2>Comparison Against Previous Review Points</h2>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Previous Draft / CSV</th><th>Current Moodle Exports</th><th>Status</th></tr>
+        </thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Sample Flow</h2>
+        <div class="svg-wrap" id="chart-flow"></div>
+      </div>
+      <div class="card">
+        <h2>Quiz Summary (14 Auto-Graded Quizzes)</h2>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>Course</th><th>Quiz</th><th class="num">N</th><th class="num">Mean ± SD</th><th class="num">Median min</th><th class="num">Clicks</th></tr></thead>
+            <tbody id="quiz-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-explorer" class="tab-panel">
+    <div class="card">
+      <h2>Session Filter (First Attempts, N = 1,482)</h2>
+      <div class="controls">
+        <label>Course
+          <select id="exp-course">
+            <option value="ALL">All (INT1319 + MUL13151)</option>
+            <option value="INT1319">INT1319 — Operating Systems</option>
+            <option value="MUL13151">MUL13151 — Interactive Multimedia</option>
+          </select>
+        </label>
+        <label>Quiz
+          <select id="exp-quiz"><option value="ALL">All quizzes</option></select>
+        </label>
+        <label>X-axis variable
+          <select id="exp-xvar">
+            <option value="click_rate_per_min">click_rate_per_min</option>
+            <option value="n_clicks_session">n_clicks_session</option>
+            <option value="n_questions_revisited">n_questions_revisited</option>
+            <option value="active_duration_sec">active_duration_sec</option>
+            <option value="total_idle_seconds">total_idle_seconds</option>
+            <option value="pre_video_views">pre_video_views (lecture video pages)</option>
+            <option value="pre_slide_views">pre_slide_views</option>
+            <option value="pre_active_days">pre_active_days</option>
+          </select>
+        </label>
+        <label>Student ID
+          <input type="text" id="exp-student" placeholder="S001...">
+        </label>
+      </div>
+      <div id="exp-statline" style="font-size:13px; color:#334155; margin-bottom:10px;"></div>
+      <div class="svg-wrap" id="chart-scatter"></div>
+    </div>
+
+    <div class="card">
+      <h2>Session Records (first 150 matching rows)</h2>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Session Key</th><th>Course</th><th>Quiz</th><th>Attempt ID</th><th>Started</th>
+              <th class="num">Score</th><th class="num">Active (s)</th><th class="num">Clicks</th>
+              <th class="num">Revisits</th><th class="num">Rate/min</th><th class="num">Idle (s)</th><th class="num">Lecture videos</th>
+            </tr>
+          </thead>
+          <tbody id="sessions-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-models" class="tab-panel">
+    <div class="card">
+      <div class="controls" style="justify-content:space-between; margin-bottom:0;">
+        <h2 style="margin:0;">Statistical Models (RQ1–RQ3)</h2>
+        <label>Sample
+          <select id="mdl-dataset">
+            <option value="combined">Combined — First attempts (N=1,482)</option>
+            <option value="INT1319">INT1319 only (N=727)</option>
+            <option value="MUL13151">MUL13151 only (N=755)</option>
+            <option value="no_long_sessions">Wall duration ≤ 60 min</option>
+            <option value="all_attempts">All attempts (N=1,974)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>RQ1: MixedLM Coefficients (Between: orange · Within: blue)</h2>
+        <p class="desc" id="rq1-sub"></p>
+        <div class="svg-wrap" id="chart-rq1"></div>
+      </div>
+      <div class="card">
+        <h2>RQ2: 5-Fold Grouped CV RMSE (95% CI)</h2>
+        <div class="svg-wrap" id="chart-rq2"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>RQ2 Metrics &amp; Paired ΔRMSE</h2>
+        <table>
+          <thead><tr><th>Model</th><th class="num">RMSE [95% CI]</th><th class="num">MAE</th><th class="num">R²</th><th class="num">Between r</th><th class="num">Within r</th></tr></thead>
+          <tbody id="rq2-tbody"></tbody>
+        </table>
+        <h3 style="font-size:13.5px; margin:16px 0 6px;">Paired ΔRMSE (1,000 student bootstraps)</h3>
+        <table>
+          <thead><tr><th>Comparison</th><th class="num">ΔRMSE</th><th class="num">95% CI</th></tr></thead>
+          <tbody id="rq2-diff-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Prior-Score Baseline &amp; Group Shapley (RQ3)</h2>
+        <table>
+          <thead><tr><th>Model</th><th class="num">RMSE [95% CI]</th><th class="num">R²</th><th class="num">Within r</th></tr></thead>
+          <tbody id="prior-tbody"></tbody>
+        </table>
+        <h3 style="font-size:13.5px; margin:16px 0 6px;">Group Shapley / LMG Shares</h3>
+        <div class="svg-wrap" id="chart-shapley"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cross-Course Transfer (Disjoint Students)</h2>
+      <table>
+        <thead><tr><th>Train → Test</th><th class="num">N train</th><th class="num">N test</th><th class="num">Pearson r</th><th class="num">RMSE</th><th class="num">Within r</th></tr></thead>
+        <tbody id="cross-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Sensitivity Checks (S1–S5)</h2>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th><th>Description</th><th class="num">N (Stu)</th><th class="num">ICC</th>
+              <th class="num">I_comp R²</th><th class="num">LMS6 R² (RMSE)</th><th class="num">ΔRMSE (IC−LMS6)</th><th class="num">Within (clk / rev / rate)</th>
+            </tr>
+          </thead>
+          <tbody id="sens-real-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-figures" class="tab-panel">
+    <div class="card">
+      <h2>Figures (300 dpi)</h2>
+      <p class="desc"><code>results/figures/</code></p>
+      <div class="fig-grid" id="figures-gallery"></div>
+    </div>
+  </section>
+
+  <section id="tab-checks" class="tab-panel">
+    <div id="audit-banner" class="banner-ok"></div>
+
+    <div class="card">
+      <h2>Resampling Suite Status</h2>
+      <p class="desc" id="deep-stage-text">Loading...</p>
+      <div style="background:#e2e8f0; border-radius:999px; height:12px; overflow:hidden; margin-bottom:10px;">
+        <div id="deep-progress-bar" style="background:#2563eb; height:100%; width:0%; transition:width 0.4s;"></div>
+      </div>
+      <div id="deep-stage-pills"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Data Consistency Checks (12)</h2>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>ID</th><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>SHA-256 File Checksums</h2>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>File</th><th class="num">Size</th><th>SHA-256</th></tr></thead>
+            <tbody id="sha-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="deep-results-container"></div>
+  </section>
+</main>
+
+<script>
+let DATA = null;
+
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+function renderOverview() {
+  const fl = DATA.flow.combined;
+  const c5 = DATA.flow.courses.INT1319;
+  const c4 = DATA.flow.courses.MUL13151;
+  const ra = DATA.real_analysis;
+
+  const kpis = [
+    { label: "Học viên đăng ký (2 môn)", val: fl.total_enrolled_unique, sub: `INT1319: ${c5.enrolled_students} · MUL13151: ${c4.enrolled_students} (trùng ${fl.overlap_enrolled_INT1319_MUL13151})` },
+    { label: "Đồng ý Consent Form", val: fl.total_consented_unique, sub: `INT1319: ${c5.consented_students} · MUL13151: ${c4.consented_students}` },
+    { label: "Phiên khớp 100% Log gốc", val: `${fl.total_log_matched_sessions_all_attempts} / ${fl.total_graded_sessions_all_attempts}`, sub: `Lần đầu sạch: ${fl.total_first_attempt_matched_sessions} phiên · ${fl.unique_students_in_analytic_sample} SV` },
+    { label: "Thời gian thu thập thật", val: "11/09 – 15/11/25", sub: "9 tuần Học kỳ I (2025–2026), KHÔNG phải 8 ngày liên tiếp" },
+    { label: "R² Ngoài mẫu (INT1319)", val: (ra.rq2.INT1319.models.find(m=>m.model==="M1_SessionLMS6").R2).toFixed(3), sub: `I composite chỉ đạt ${(ra.rq2.INT1319.models.find(m=>m.model==="M_IComposite").R2).toFixed(3)} · GBRT đạt ${(ra.rq2.INT1319.models.find(m=>m.model==="M4_FullLMS_HGB").R2).toFixed(3)}` },
+    { label: "ICC Điểm Quiz Thật", val: `0.710 / 0.023`, sub: "INT1319: 0.710 (giữa SV) · MUL13151: 0.023 (theo độ khó bài)" },
+  ];
+  document.getElementById("kpi-overview").innerHTML = kpis.map(k => `
+    <div class="kpi"><div class="label">${k.label}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>
+  `).join("");
+
+  const audits = [
+    ["Số học phần & mã môn", "Bản thảo ghi 2 môn (INT13145, INT1319); CSV cũ có 3 mã giả INT1234/5678/9012", "Moodle thật có 2 môn dữ liệu đầy đủ (INT1319, MUL13151)", '<span class="pill pill-green">Đã giải quyết 100%</span>'],
+    ["Học kỳ & Lịch làm Quiz", "Bản thảo ghi HK II 2024–25; CSV cũ dồn 8 quiz vào 8 ngày liên tiếp 08:00–12:00", "Moodle thật: Bắt đầu 27/08/2025 (HK I 2025–2026), sinh viên làm bài thực tế rải từ 11/09/2025 đến 15/11/2025 cả ngày lẫn tối", '<span class="pill pill-green">Đã giải quyết 100%</span>'],
+    ["Thang điểm & Độ khó", "CSV cũ không có điểm 10, bước 0.5 đều, chênh lệch độ khó ≈ 0", "Điểm thật trải đều [0.00 – 10.00] có nhiều điểm 10; độ khó khác rõ rệt (VD: MUL13151 Q2 = 9.33 vs Q5 flowchart = 4.35)", '<span class="pill pill-green">Đã giải quyết 100%</span>'],
+    ["Luồng lọc mẫu & Truy vết", "Không truy được từ 489 SV xuống 465 SV, không có log gốc", "Truy vết 100% từ 113.504 dòng Moodle Logs gốc → 1.974/1.974 lượt khớp đúng attempt_id → 1.482 phiên lần đầu sạch", '<span class="pill pill-green">Đã giải quyết 100%</span>'],
+    ["Phiếu đồng thuận (Consent)", "Chưa trích dẫn đúng phiếu thông tin gửi sinh viên", "Đã trích xuất nguyên văn Consent Form Việt–Anh trên Moodle (214 đồng ý ở INT1319, 130 ở MUL13151; 100% mẫu phân tích đã đồng ý)", '<span class="pill pill-green">Đã có hồ sơ gốc</span>'],
+    ["Chỉ số gộp I composite", "Phản biện nghi ngờ gộp biến ngược chiều làm suy yếu I", "Xác nhận mạnh trên dữ liệu thật: I composite RMSE=3.04 (R²=0.01) vs 6 biến LMS tách rời RMSE=2.11 (R²=0.53) trên INT1319!", '<span class="pill pill-green">Phát hiện đắt giá</span>'],
+    ["Webcam & Self-report", "Bản thảo cũ dùng biến camera & tự đánh giá", "Hệ thống Moodle chỉ lưu log tương tác và điểm quiz; phạm vi mới bỏ hẳn webcam/self-report", '<span class="pill pill-gray">Ngoài phạm vi</span>'],
+  ];
+  document.getElementById("audit-tbody").innerHTML = audits.map(a => `
+    <tr><td><strong>${a[0]}</strong></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td></tr>
+  `).join("");
+
+  // Participant Flow SVG
+  const stages = [
+    { label: "Đăng ký (INT1319 + MUL13151)", val: fl.total_enrolled_unique, col: "#64748b" },
+    { label: "Đồng ý Consent Form ('Tôi đồng ý')", val: fl.total_consented_unique, col: "#2563eb" },
+    { label: "Sinh viên có ≥1 quiz có điểm & khớp log", val: fl.unique_students_in_analytic_sample, col: "#0d9488" },
+    { label: "Tổng lượt làm quiz có điểm (khớp 100% log)", val: fl.total_graded_sessions_all_attempts, col: "#1d4ed8" },
+    { label: "Phiên làm bài lần đầu sạch (Primary sample)", val: fl.total_first_attempt_matched_sessions, col: "#047857" },
+    { label: "Phiên có điểm bài trước đó (Prior baseline)", val: fl.sessions_with_prior_score_first_attempts, col: "#ea580c" },
+  ];
+  const maxV = Math.max(...stages.map(s => s.val));
+  let svg = `<svg viewBox="0 0 600 ${stages.length * 46 + 15}" width="100%">`;
+  stages.forEach((s, i) => {
+    const y = i * 46 + 8;
+    const w = Math.max(24, (s.val / maxV) * 330);
+    svg += `<text x="0" y="${y+14}" font-size="12" fill="#0f172a" font-weight="600">${esc(s.label)}</text>`;
+    svg += `<rect x="0" y="${y+20}" width="${w}" height="16" rx="4" fill="${s.col}" opacity="0.88"/>`;
+    svg += `<text x="${w+8}" y="${y+32}" font-size="12" fill="#0f172a" font-weight="700">${s.val.toLocaleString()}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chart-flow").innerHTML = svg;
+
+  // Quiz summary table
+  document.getElementById("quiz-summary-tbody").innerHTML = ra.quiz_summary.map(q => `
+    <tr>
+      <td><span class="pill ${q.course_code==='INT1319'?'pill-blue':'pill-orange'}">${q.course_code}</span></td>
+      <td>${esc(q.quiz_title)}</td>
+      <td class="num">${q.n_sessions}</td>
+      <td class="num"><strong>${q.score_mean.toFixed(2)}</strong> ± ${q.score_sd.toFixed(2)}</td>
+      <td class="num">${q.active_min_median.toFixed(1)}</td>
+      <td class="num">${q.clicks_mean.toFixed(1)}</td>
+    </tr>
+  `).join("");
+}
+
+function populateQuizSelect() {
+  const course = document.getElementById("exp-course").value;
+  const sel = document.getElementById("exp-quiz");
+  const cur = sel.value;
+  const quizzes = DATA.real_analysis.quiz_summary.filter(q => course === "ALL" || q.course_code === course);
+  sel.innerHTML = `<option value="ALL">Tất cả (${quizzes.length} quiz)</option>` +
+    quizzes.map(q => `<option value="${q.quiz_id}">${q.course_code} · ${esc(q.quiz_title)}</option>`).join("");
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+
+async function refreshExplorer() {
+  const course = document.getElementById("exp-course").value;
+  const quiz = document.getElementById("exp-quiz").value;
+  const student = document.getElementById("exp-student").value;
+  const xvar = document.getElementById("exp-xvar").value;
+  const url = `/api/sessions?course=${encodeURIComponent(course)}&quiz=${encodeURIComponent(quiz)}&student=${encodeURIComponent(student)}&limit=150`;
+  const res = await (await fetch(url)).json();
+
+  // Compute live Pearson r on filtered points
+  const pts = res.scatter;
+  let rStr = "N/A";
+  if (pts.length > 2) {
+    const xs = pts.map(p => p[xvar]), ys = pts.map(p => p.quiz_score);
+    const mx = xs.reduce((a,b)=>a+b,0)/xs.length, my = ys.reduce((a,b)=>a+b,0)/ys.length;
+    let num=0, dx=0, dy=0;
+    for (let i=0;i<xs.length;i++){ num+=(xs[i]-mx)*(ys[i]-my); dx+=(xs[i]-mx)**2; dy+=(ys[i]-my)**2; }
+    const r = (dx>0 && dy>0) ? num/Math.sqrt(dx*dy) : 0;
+    rStr = (r >= 0 ? "+" : "") + r.toFixed(3);
+  }
+  document.getElementById("exp-statline").innerHTML =
+    `Đang hiển thị <strong>${res.total_matched.toLocaleString()}</strong> phiên làm bài thật · Tương quan Pearson <code>r(${xvar}, quiz_score) = ${rStr}</code> · <span class="pill pill-blue">INT1319</span> <span class="pill pill-orange">MUL13151</span>`;
+
+  // Render scatter SVG
+  const W = 900, H = 310, padL = 55, padR = 25, padT = 18, padB = 42;
+  const xs = pts.map(p => p[xvar]);
+  const xMin = 0, xMax = Math.max(1, ...xs) * 1.05;
+  const sx = v => padL + ((v - xMin) / (xMax - xMin)) * (W - padL - padR);
+  const sy = v => H - padB - (v / 10.0) * (H - padT - padB);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  for (let yv = 0; yv <= 10; yv += 2) {
+    const yy = sy(yv);
+    svg += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+    svg += `<text x="${padL-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#64748b">${yv}</text>`;
+  }
+  for (let k = 0; k <= 5; k++) {
+    const xv = xMin + (xMax - xMin) * (k / 5);
+    const xx = sx(xv);
+    svg += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H-padB}" stroke="#f1f5f9" stroke-width="1"/>`;
+    svg += `<text x="${xx}" y="${H-padB+16}" text-anchor="middle" font-size="11" fill="#64748b">${xv.toFixed(1)}</text>`;
+  }
+  svg += `<text x="${(padL+W-padR)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">${xvar}</text>`;
+  svg += `<text x="16" y="${(padT+H-padB)/2}" text-anchor="middle" font-size="12" fill="#334155" font-weight="600" transform="rotate(-90 16 ${(padT+H-padB)/2})">Quiz Score (0–10)</text>`;
+  pts.forEach(p => {
+    const col = p.course_code === "INT1319" ? "#2563eb" : "#ea580c";
+    svg += `<circle cx="${sx(p[xvar]).toFixed(1)}" cy="${sy(p.quiz_score).toFixed(1)}" r="3.2" fill="${col}" fill-opacity="0.45"><title>${p.student_id} | ${p.quiz_id} | Score=${p.quiz_score} | ${xvar}=${p[xvar]}</title></circle>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chart-scatter").innerHTML = svg;
+
+  document.getElementById("sessions-tbody").innerHTML = res.rows.map(r => `
+    <tr>
+      <td><code>${esc(r.session_key)}</code></td>
+      <td><span class="pill ${r.course_code==='INT1319'?'pill-blue':'pill-orange'}">${r.course_code}</span></td>
+      <td>${esc(r.quiz_title)}</td>
+      <td><code>${esc(r.moodle_attempt_id)}</code></td>
+      <td>${esc((r.started_iso||"").replace("T"," "))}</td>
+      <td class="num"><strong>${Number(r.quiz_score).toFixed(2)}</strong></td>
+      <td class="num">${Number(r.active_duration_sec).toFixed(0)}</td>
+      <td class="num">${Number(r.n_clicks_session).toFixed(0)}</td>
+      <td class="num">${Number(r.n_questions_revisited).toFixed(0)}</td>
+      <td class="num">${Number(r.click_rate_per_min).toFixed(2)}</td>
+      <td class="num">${Number(r.total_idle_seconds).toFixed(0)}</td>
+      <td class="num">${Number(r.pre_video_views).toFixed(0)}</td>
+    </tr>
+  `).join("");
+}
+
+function renderForestSVG(elId, coefs) {
+  const labels = {
+    n_clicks_session: "Session clicks",
+    n_questions_revisited: "Questions revisited",
+    click_rate_per_min: "Click rate (/min)",
+    total_idle_seconds: "Idle seconds",
+    pre_video_views: "Pre-quiz videos",
+    pre_slide_views: "Pre-quiz slides",
+    pre_active_days: "Pre-quiz active days",
+  };
+  const vars = Object.keys(labels);
+  const allVals = coefs.flatMap(c => [c.lo, c.hi, 0]);
+  const xMin = Math.min(-1.0, Math.min(...allVals) * 1.12);
+  const xMax = Math.max(1.0, Math.max(...allVals) * 1.12);
+  const W = 560, H = vars.length * 42 + 46, padL = 148, padR = 20, padT = 22, padB = 34;
+  const sx = v => padL + ((v - xMin) / (xMax - xMin)) * (W - padL - padR);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  svg += `<line x1="${sx(0)}" y1="${padT-6}" x2="${sx(0)}" y2="${H-padB}" stroke="#94a3b8" stroke-dasharray="4 3"/>`;
+  vars.forEach((v, i) => {
+    const yc = padT + i * 42 + 16;
+    svg += `<line x1="${padL}" y1="${yc}" x2="${W-padR}" y2="${yc}" stroke="#f1f5f9"/>`;
+    svg += `<text x="${padL-10}" y="${yc+4}" text-anchor="end" font-size="11.5" fill="#0f172a" font-weight="600">${labels[v]}</text>`;
+    const cb = coefs.find(c => c.var === v && c.level === "between");
+    const cw = coefs.find(c => c.var === v && c.level === "within");
+    if (cb) {
+      const yy = yc - 7;
+      svg += `<line x1="${sx(cb.lo)}" y1="${yy}" x2="${sx(cb.hi)}" y2="${yy}" stroke="#ea580c" stroke-width="2.4"/>`;
+      svg += `<rect x="${sx(cb.b)-4}" y="${yy-4}" width="8" height="8" fill="#ea580c"><title>Between ${v}: ${cb.b} [${cb.lo}, ${cb.hi}] p=${cb.p}</title></rect>`;
+    }
+    if (cw) {
+      const yy = yc + 7;
+      svg += `<line x1="${sx(cw.lo)}" y1="${yy}" x2="${sx(cw.hi)}" y2="${yy}" stroke="#2563eb" stroke-width="2.4"/>`;
+      svg += `<circle cx="${sx(cw.b)}" cy="${yy}" r="4.3" fill="#2563eb"><title>Within ${v}: ${cw.b} [${cw.lo}, ${cw.hi}] p=${cw.p}</title></circle>`;
+    }
+  });
+  for (let k = 0; k <= 4; k++) {
+    const xv = xMin + (xMax - xMin) * (k / 4);
+    svg += `<text x="${sx(xv)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#64748b">${xv.toFixed(1)}</text>`;
+  }
+  svg += `</svg>`;
+  document.getElementById(elId).innerHTML = svg;
+}
+
+function renderRmseSVG(elId, models) {
+  const names = {
+    M0_QuizOnly: "M0: Quiz only",
+    M_IComposite: "Fixed Composite I",
+    M2_PreQuiz6: "M2: Pre-quiz (6)",
+    M1_SessionLMS6: "M1: Session LMS (6)",
+    M3_FullLMS_Linear: "M3: Full LMS (Linear)",
+    M4_FullLMS_HGB: "M4: Full LMS (GBRT)",
+  };
+  const vals = models.flatMap(m => [m.RMSE_lo, m.RMSE_hi]);
+  const xMin = Math.max(0, Math.min(...vals) - 0.15);
+  const xMax = Math.max(...vals) + 0.55;
+  const W = 560, H = models.length * 42 + 42, padL = 152, padR = 20, padT = 16, padB = 30;
+  const sx = v => padL + ((v - xMin) / (xMax - xMin)) * (W - padL - padR);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  models.forEach((m, i) => {
+    const yc = padT + i * 42 + 16;
+    const col = m.model === "M_IComposite" ? "#ea580c" : (m.model.includes("HGB") || m.model.includes("GPE") ? "#0d9488" : "#2563eb");
+    svg += `<text x="${padL-10}" y="${yc+4}" text-anchor="end" font-size="11.5" fill="#0f172a" font-weight="600">${names[m.model] || m.model}</text>`;
+    svg += `<line x1="${sx(m.RMSE_lo)}" y1="${yc}" x2="${sx(m.RMSE_hi)}" y2="${yc}" stroke="${col}" stroke-width="2.6"/>`;
+    svg += `<circle cx="${sx(m.RMSE)}" cy="${yc}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+    svg += `<text x="${sx(m.RMSE_hi)+8}" y="${yc+4}" font-size="11.5" fill="#0f172a" font-weight="600">${m.RMSE.toFixed(2)} (R²=${m.R2.toFixed(2)})</text>`;
+  });
+  for (let k = 0; k <= 4; k++) {
+    const xv = xMin + (xMax - xMin) * (k / 4);
+    svg += `<text x="${sx(xv)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${xv.toFixed(2)}</text>`;
+  }
+  svg += `</svg>`;
+  document.getElementById(elId).innerHTML = svg;
+}
+
+function renderModels() {
+  const key = document.getElementById("mdl-dataset").value;
+  const ra = DATA.real_analysis;
+  const rq1Key = ra.rq1[key] ? key : "combined";
+  const rq1 = ra.rq1[rq1Key];
+  const rq2 = ra.rq2[key];
+
+  document.getElementById("rq1-sub").textContent =
+    `${rq1.label} · ICC điểm = ${rq1.icc_score} (phương sai giữa SV = ${rq1.var_student_null}, phần dư = ${rq1.var_resid_null})`;
+  renderForestSVG("chart-rq1", rq1.coefficients);
+  renderRmseSVG("chart-rq2", rq2.models);
+
+  document.getElementById("rq2-tbody").innerHTML = rq2.models.map(m => `
+    <tr>
+      <td><strong>${esc(m.model)}</strong></td>
+      <td class="num">${m.RMSE.toFixed(3)} [${m.RMSE_lo.toFixed(2)}, ${m.RMSE_hi.toFixed(2)}]</td>
+      <td class="num">${m.MAE.toFixed(3)}</td>
+      <td class="num"><strong>${m.R2.toFixed(3)}</strong></td>
+      <td class="num">${m.r_between !== null ? m.r_between.toFixed(3) : "—"}</td>
+      <td class="num">${m.r_within.toFixed(3)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("rq2-diff-tbody").innerHTML = rq2.comparisons.map(d => `
+    <tr>
+      <td>${esc(d.compare)}</td>
+      <td class="num"><strong>${d.dRMSE >= 0 ? "+" : ""}${d.dRMSE.toFixed(3)}</strong></td>
+      <td class="num">[${d.lo.toFixed(3)}, ${d.hi.toFixed(3)}]</td>
+    </tr>
+  `).join("");
+
+  const prKey = ra.prior_baseline[key] ? key : "combined";
+  const pr = ra.prior_baseline[prKey];
+  document.getElementById("prior-tbody").innerHTML = pr.models.map(m => `
+    <tr>
+      <td><strong>${esc(m.model)}</strong></td>
+      <td class="num">${m.RMSE.toFixed(3)} [${m.RMSE_lo.toFixed(2)}, ${m.RMSE_hi.toFixed(2)}]</td>
+      <td class="num"><strong>${m.R2.toFixed(3)}</strong></td>
+      <td class="num">${m.r_within.toFixed(3)}</td>
+    </tr>
+  `).join("");
+
+  const shKey = ra.rq3_shapley[key] ? key : "combined";
+  const sh = ra.rq3_shapley[shKey];
+  const entries = Object.entries(sh.channels);
+  let svg = `<svg viewBox="0 0 520 ${entries.length * 38 + 20}" width="100%">`;
+  entries.forEach(([ch, v], i) => {
+    const y = i * 38 + 10;
+    const w = Math.max(4, v.share * 300);
+    svg += `<text x="0" y="${y+16}" font-size="12" fill="#0f172a" font-weight="600">${esc(ch)}</text>`;
+    svg += `<rect x="145" y="${y+4}" width="${w}" height="18" rx="4" fill="#2563eb" opacity="0.85"/>`;
+    svg += `<text x="${145+w+8}" y="${y+17}" font-size="12" fill="#0f172a" font-weight="600">${(v.share*100).toFixed(1)}% [${(v.lo*100).toFixed(1)}–${(v.hi*100).toFixed(1)}%]</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chart-shapley").innerHTML = svg;
+
+  document.getElementById("cross-tbody").innerHTML = ra.cross_course_transfer.map(c => `
+    <tr>
+      <td><strong>${c.train_course} → ${c.test_course}</strong></td>
+      <td class="num">${c.n_train}</td>
+      <td class="num">${c.n_test_disjoint} (${c.test_students_disjoint} SV)</td>
+      <td class="num">${c.transfer_course_zscore.r.toFixed(3)}</td>
+      <td class="num">${c.transfer_course_zscore.RMSE.toFixed(3)}</td>
+      <td class="num">${c.transfer_course_zscore.r_within.toFixed(3)}</td>
+    </tr>
+  `).join("");
+
+  if (DATA.real_sensitivity && DATA.real_sensitivity.checks) {
+    document.getElementById("sens-real-tbody").innerHTML = DATA.real_sensitivity.checks.map(c => {
+      const r = c.result;
+      const sl = r.rq1_core_slopes;
+      return `
+        <tr>
+          <td><strong>${esc(c.title)}</strong><br><span class="pill pill-gray">${esc(c.scope)}</span></td>
+          <td><div>${esc(c.what)}</div><div style="color:#64748b; font-size:12px; margin-top:3px;"><em>Lý do:</em> ${esc(c.reason)}</div></td>
+          <td class="num">${r.n_sessions}<br><span style="color:#64748b;font-size:11px;">(${r.n_students} SV)</span></td>
+          <td class="num">${r.icc_score.toFixed(3)}</td>
+          <td class="num">${r.models.M_IComposite.R2.toFixed(3)}</td>
+          <td class="num"><strong>${r.models.M1_SessionLMS6.R2.toFixed(3)}</strong><br><span style="color:#64748b;font-size:11px;">RMSE ${r.models.M1_SessionLMS6.RMSE.toFixed(2)}</span></td>
+          <td class="num">+${r.dRMSE_IComp_minus_LMS6[0].toFixed(3)}<br><span style="color:#64748b;font-size:11px;">[${r.dRMSE_IComp_minus_LMS6[1].toFixed(2)}, ${r.dRMSE_IComp_minus_LMS6[2].toFixed(2)}]</span></td>
+          <td class="num"><code>+${sl.n_clicks_session.b_within.toFixed(2)}</code> / <code>${sl.n_questions_revisited.b_within.toFixed(2)}</code> / <code>${sl.click_rate_per_min.b_within.toFixed(2)}</code></td>
+        </tr>
+      `;
+    }).join("");
+  }
+}
+
+function renderFigures() {
+  const titles = {
+    "fig1_mixed_effects.png": "Figure 1: Between- and Within-Student Mixed-Model Coefficients",
+    "fig2_oos_rmse.png": "Figure 2: Out-of-Sample Prediction Error (5-Fold Grouped CV)",
+    "fig3_shapley_prior.png": "Figure 3: Group Shapley Shares and Prior-Score Baseline",
+    "fig4_quiz_scores.png": "Figure 4: Score Distributions Across 14 Quizzes (INT1319 & MUL13151)",
+  };
+  document.getElementById("figures-gallery").innerHTML = DATA.figures.map(fn => `
+    <div class="card fig-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px;">${titles[fn] || fn}</strong>
+        <a class="btn" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="/figures/${fn}" download>Tải PNG 300 dpi</a>
+      </div>
+      <img src="/figures/${fn}" alt="${fn}">
+    </div>
+  `).join("");
+}
+
+function renderVerificationTab() {
+  const aud = DATA.audit_report;
+  const sha = DATA.sha256_manifest;
+  const banner = document.getElementById("audit-banner");
+  if (aud) {
+    banner.className = aud.summary.all_passed ? "banner-ok" : "banner-warn";
+    banner.innerHTML = `<strong>Consistency checks: ${aud.summary.passed}/${aud.summary.total} passed</strong> · SHA-256 recorded for ${aud.n_raw_files_hashed} raw Moodle exports · 20-session trace saved in <code>results/verification/sample_trace_20.md</code>.`;
+    document.getElementById("inv-tbody").innerHTML = aud.invariants.map(inv => `
+      <tr>
+        <td><code>${esc(inv.id)}</code></td>
+        <td><strong>${esc(inv.name)}</strong></td>
+        <td><span class="pill ${inv.passed ? "pill-green" : "pill-red"}">${inv.passed ? "PASS" : "FAIL"}</span></td>
+        <td style="font-size:12px; color:#475569;">${esc(inv.detail)}</td>
+      </tr>
+    `).join("");
+  }
+  if (sha) {
+    const rows = [];
+    for (const [grp, obj] of [["data_raw", sha.data_raw], ["data_processed", sha.data_processed]]) {
+      for (const [fn, info] of Object.entries(obj || {})) {
+        rows.push(`<tr><td><span class="pill pill-gray">${grp}</span> ${esc(fn)}</td><td class="num">${(info.bytes/1024).toFixed(1)} KB</td><td><code>${info.sha256.slice(0,16)}…</code></td></tr>`);
+      }
+    }
+    document.getElementById("sha-tbody").innerHTML = rows.join("");
+  }
+  renderDeepSection(DATA.deep_progress, DATA.deep_results);
+}
+
+function renderDeepSection(prog, res) {
+  const txt = document.getElementById("deep-stage-text");
+  const bar = document.getElementById("deep-progress-bar");
+  const pills = document.getElementById("deep-stage-pills");
+  if (!prog) {
+    txt.textContent = "Chưa khởi chạy Tầng B (pipeline/07_deep_verification_suite.py).";
+    return;
+  }
+  const pct = prog.overall_pct || 0;
+  bar.style.width = pct + "%";
+  txt.innerHTML = `<strong>${esc(prog.status)}</strong> · ${esc(prog.current_stage)} (<strong>${pct}%</strong>) · Cập nhật lúc <code>${esc(prog.updated_utc || "")}</code>`;
+
+  const stNames = [
+    ["stage1_repeated_cv", "1. Repeated 5-Fold CV (R=100)"],
+    ["stage2_nested_cv", "2. Nested CV (R=20)"],
+    ["stage3_full_refit_bootstrap", "3. Full-Refit Bootstrap (B=1000)"],
+    ["stage4_permutation_tests", "4. Permutation Tests (P=1000)"],
+    ["stage5_logo_and_double_out", "5. LOGO-CV & Double-Out"],
+  ];
+  pills.innerHTML = stNames.map(([k, lbl]) => {
+    const done = res && res[k];
+    return `<span class="pill ${done ? "pill-green" : "pill-gray"}" style="margin-right:6px;">${done ? "[OK]" : "[...]"} ${lbl}${done ? ` (${res[k].elapsed_sec}s)` : ""}</span>`;
+  }).join("");
+
+  if (!res) return;
+  let html = "";
+
+  if (res.stage1_repeated_cv) {
+    const s1c = res.stage1_repeated_cv.combined;
+    const s1i = res.stage1_repeated_cv.INT1319;
+    html += `<div class="card"><h2>Giai đoạn 1: Repeated Student-Grouped 5-Fold CV (R = ${s1c.R_repeats} lần chia fold độc lập = 500 folds)</h2>
+      <p class="desc">Kết quả trung bình ± SD và khoảng phân vị [2.5%–97.5%] qua 100 lần xáo trộn cụm sinh viên ngẫu nhiên — loại trừ hoàn toàn may rủi chia fold.</p>
+      <div class="grid-2">
+        <div><h3 style="font-size:13.5px;">Gộp 2 môn (N=${s1c.n_sessions})</h3><table><thead><tr><th>Mô hình</th><th class="num">RMSE TB ± SD</th><th class="num">R² TB</th><th class="num">Within r</th></tr></thead><tbody>` +
+        s1c.models.map(m => `<tr><td><strong>${esc(m.model)}</strong></td><td class="num">${m.RMSE_mean.toFixed(3)} ± ${m.RMSE_sd.toFixed(3)}</td><td class="num"><strong>${m.R2_mean.toFixed(3)}</strong></td><td class="num">${m.r_within_mean.toFixed(3)}</td></tr>`).join("") +
+        `</tbody></table><p style="font-size:12.5px; color:#334155;">I_comp − LMS6: <strong>+${s1c.deltas.IComp_minus_LMS6.mean}</strong> [${s1c.deltas.IComp_minus_LMS6.p2_5}, ${s1c.deltas.IComp_minus_LMS6.p97_5}] (dương ở ${(s1c.deltas.IComp_minus_LMS6.share_positive*100).toFixed(0)}% lần chia fold)</p></div>
+        <div><h3 style="font-size:13.5px;">Riêng INT1319 (N=${s1i.n_sessions})</h3><table><thead><tr><th>Mô hình</th><th class="num">RMSE TB ± SD</th><th class="num">R² TB</th><th class="num">Within r</th></tr></thead><tbody>` +
+        s1i.models.map(m => `<tr><td><strong>${esc(m.model)}</strong></td><td class="num">${m.RMSE_mean.toFixed(3)} ± ${m.RMSE_sd.toFixed(3)}</td><td class="num"><strong>${m.R2_mean.toFixed(3)}</strong></td><td class="num">${m.r_within_mean.toFixed(3)}</td></tr>`).join("") +
+        `</tbody></table><p style="font-size:12.5px; color:#334155;">I_comp − LMS6: <strong>+${s1i.deltas.IComp_minus_LMS6.mean}</strong> [${s1i.deltas.IComp_minus_LMS6.p2_5}, ${s1i.deltas.IComp_minus_LMS6.p97_5}] (dương ở ${(s1i.deltas.IComp_minus_LMS6.share_positive*100).toFixed(0)}% lần chia fold)</p></div>
+      </div></div>`;
+  }
+
+  if (res.stage2_nested_cv) {
+    const s2 = res.stage2_nested_cv;
+    html += `<div class="card"><h2>Giai đoạn 2: Nested CV (Outer 5-fold × Inner 5-fold × 20 repeats — Không rò rỉ siêu tham số)</h2>
+      <table><thead><tr><th>Tập mẫu</th><th>Mô hình Nested</th><th class="num">RMSE TB ± SD</th><th class="num">95% Khoảng [2.5–97.5%]</th><th class="num">R² TB</th><th class="num">Within r</th></tr></thead><tbody>` +
+      ["combined", "INT1319"].flatMap(dn => s2[dn].models.map(m =>
+        `<tr><td><span class="pill ${dn==='INT1319'?'pill-blue':'pill-gray'}">${dn}</span></td><td><strong>${esc(m.model)}</strong></td><td class="num">${m.RMSE_mean.toFixed(3)} ± ${m.RMSE_sd.toFixed(3)}</td><td class="num">[${m.RMSE_p2_5.toFixed(3)}, ${m.RMSE_p97_5.toFixed(3)}]</td><td class="num"><strong>${m.R2_mean.toFixed(3)}</strong></td><td class="num">${m.r_within_mean.toFixed(3)}</td></tr>`
+      )).join("") + `</tbody></table></div>`;
+  }
+
+  if (res.stage3_full_refit_bootstrap) {
+    const s3c = res.stage3_full_refit_bootstrap.combined;
+    const s3i = res.stage3_full_refit_bootstrap.INT1319;
+    html += `<div class="card"><h2>Giai đoạn 3: Full-Refit Student-Cluster Bootstrap (B = ${s3c.B} lần FIT LẠI toàn bộ MixedLM, CV &amp; Shapley)</h2>
+      <p class="desc">Khắc phục hoàn toàn hạn chế fixed-OOF bootstrap: bao gồm đầy đủ phương sai ước lượng lại mô hình ở từng vòng lấy mẫu cụm sinh viên.</p>
+      <div class="grid-2">
+        <div><h3 style="font-size:13.5px;">MixedLM Full-Refit 95% CI (Combined)</h3><table><thead><tr><th>Hệ số</th><th class="num">TB</th><th class="num">Full-Refit 95% CI</th></tr></thead><tbody>` +
+        Object.entries(s3c.mixedlm_refit).map(([k,v]) => `<tr><td><code>${k}</code></td><td class="num">${v.mean >= 0 ? "+" : ""}${v.mean.toFixed(3)}</td><td class="num">[${v.p2_5.toFixed(3)}, ${v.p97_5.toFixed(3)}]</td></tr>`).join("") +
+        `<tr><td><strong>ICC điểm</strong></td><td class="num">${s3c.icc_refit.mean.toFixed(3)}</td><td class="num">[${s3c.icc_refit.p2_5.toFixed(3)}, ${s3c.icc_refit.p97_5.toFixed(3)}]</td></tr></tbody></table></div>
+        <div><h3 style="font-size:13.5px;">Full-Refit CV ΔRMSE &amp; Đường hội tụ (B = 100 → 1.000)</h3><table><thead><tr><th>Chỉ số (Combined / INT1319)</th><th class="num">TB</th><th class="num">Full-Refit 95% CI</th></tr></thead><tbody>
+          <tr><td>Combined: I_comp − LMS6</td><td class="num"><strong>+${s3c.cv_refit.dRMSE_IC_LMS6.mean.toFixed(3)}</strong></td><td class="num">[${s3c.cv_refit.dRMSE_IC_LMS6.p2_5.toFixed(3)}, ${s3c.cv_refit.dRMSE_IC_LMS6.p97_5.toFixed(3)}]</td></tr>
+          <tr><td>Combined: LMS6 − M0</td><td class="num"><strong>${s3c.cv_refit.dRMSE_LMS6_M0.mean.toFixed(3)}</strong></td><td class="num">[${s3c.cv_refit.dRMSE_LMS6_M0.p2_5.toFixed(3)}, ${s3c.cv_refit.dRMSE_LMS6_M0.p97_5.toFixed(3)}]</td></tr>
+          <tr><td>INT1319: I_comp − LMS6</td><td class="num"><strong>+${s3i.cv_refit.dRMSE_IC_LMS6.mean.toFixed(3)}</strong></td><td class="num">[${s3i.cv_refit.dRMSE_IC_LMS6.p2_5.toFixed(3)}, ${s3i.cv_refit.dRMSE_IC_LMS6.p97_5.toFixed(3)}]</td></tr>
+          <tr><td>INT1319: ICC điểm</td><td class="num">${s3i.icc_refit.mean.toFixed(3)}</td><td class="num">[${s3i.icc_refit.p2_5.toFixed(3)}, ${s3i.icc_refit.p97_5.toFixed(3)}]</td></tr>
+        </tbody></table></div>
+      </div></div>`;
+  }
+
+  if (res.stage4_permutation_tests) {
+    const s4 = res.stage4_permutation_tests;
+    html += `<div class="card"><h2>Giai đoạn 4: Kiểm định Hoán vị Cụm (Cluster Permutation Tests, P = 1.000)</h2>
+      <table><thead><tr><th>Tập mẫu</th><th class="num">Within-r quan sát</th><th class="num">Null 95th pct</th><th class="num">Exact p (within)</th><th class="num">Giảm RMSE (M0−LMS6)</th><th class="num">Exact p (RMSE)</th></tr></thead><tbody>` +
+      ["combined", "INT1319"].map(dn => `<tr><td><strong>${dn}</strong></td><td class="num">${s4[dn].obs_within_r_LMS6.toFixed(3)}</td><td class="num">${s4[dn].null_within_r_p95.toFixed(3)}</td><td class="num"><span class="pill pill-green">${s4[dn].exact_p_within_r}</span></td><td class="num">+${s4[dn].obs_RMSE_reduction_LMS6_vs_M0.toFixed(3)}</td><td class="num"><span class="pill pill-green">${s4[dn].exact_p_RMSE_reduction}</span></td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }
+
+  if (res.stage5_logo_and_double_out) {
+    const s5 = res.stage5_logo_and_double_out;
+    html += `<div class="card"><h2>Giai đoạn 5: Tổng quát hóa sang Bài Quiz Mới (Leave-One-Quiz-Out &amp; Double-Out: Mới cả SV lẫn Quiz)</h2>
+      <table><thead><tr><th>Học phần</th><th>Chế độ kiểm định</th><th class="num">Mean Baseline RMSE</th><th class="num">LMS6 Linear RMSE (R², r)</th><th class="num">LMS6 GBRT RMSE (R², r)</th></tr></thead><tbody>` +
+      ["INT1319", "MUL13151"].flatMap(c => [
+        ["LOGO (Quiz mới)", s5[c].logo_unseen_quiz],
+        ["Double-Out (SV mới + Quiz mới)", s5[c].double_out_unseen_student_and_quiz],
+      ].map(([lbl, obj]) => `<tr><td><span class="pill ${c==='INT1319'?'pill-blue':'pill-orange'}">${c}</span></td><td>${lbl}</td><td class="num">${obj.Mean_Baseline.RMSE.toFixed(3)}</td><td class="num"><strong>${obj.LMS6_Linear.RMSE.toFixed(3)}</strong> (R²=${obj.LMS6_Linear.R2.toFixed(2)}, r=${obj.LMS6_Linear.r.toFixed(2)})</td><td class="num"><strong>${obj.LMS6_GBRT.RMSE.toFixed(3)}</strong> (R²=${obj.LMS6_GBRT.R2.toFixed(2)}, r=${obj.LMS6_GBRT.r.toFixed(2)})</td></tr>`)).join("") +
+      `</tbody></table></div>`;
+  }
+
+  document.getElementById("deep-results-container").innerHTML = html;
+}
+
+async function pollDeep() {
+  try {
+    const st = await (await fetch("/api/deep_status")).json();
+    DATA.deep_progress = st.deep_progress;
+    DATA.deep_results = st.deep_results;
+    renderDeepSection(st.deep_progress, st.deep_results);
+    if (st.deep_progress && st.deep_progress.status === "RUNNING") {
+      setTimeout(pollDeep, 5000);
+    }
+  } catch (e) {}
+}
+
+async function init() {
+  DATA = await (await fetch("/api/overview")).json();
+  renderOverview();
+  populateQuizSelect();
+  refreshExplorer();
+  renderModels();
+  renderFigures();
+  renderVerificationTab();
+  pollDeep();
+
+  document.getElementById("exp-course").addEventListener("change", () => { populateQuizSelect(); refreshExplorer(); });
+  document.getElementById("exp-quiz").addEventListener("change", refreshExplorer);
+  document.getElementById("exp-xvar").addEventListener("change", refreshExplorer);
+  document.getElementById("exp-student").addEventListener("input", refreshExplorer);
+  document.getElementById("mdl-dataset").addEventListener("change", renderModels);
+}
+init();
+</script>
+</body>
+</html>

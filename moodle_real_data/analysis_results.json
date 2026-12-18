@@ -1,0 +1,461 @@
+{
+  "primary_population": "student_submitted_first_graded_attempts_only",
+  "all_retained_descriptive": {
+    "attempts": 1974,
+    "students": 248,
+    "quizzes": 14,
+    "mean_score": 7.9887,
+    "sd_score": 2.6904,
+    "median_score": 9.23,
+    "ceiling_count": 753,
+    "ceiling_proportion": 0.3815,
+    "zero_score_count": 33,
+    "active_seconds_median": 190.0,
+    "active_under_60s_count": 250,
+    "wall_over_one_hour_count": 109,
+    "prior_first_graded_quiz_count_available": 1709,
+    "single_attempt_students": 12
+  },
+  "all_first_graded_descriptive": {
+    "attempts": 1482,
+    "students": 248,
+    "quizzes": 14,
+    "mean_score": 7.6367,
+    "sd_score": 2.7992,
+    "median_score": 8.75,
+    "ceiling_count": 440,
+    "ceiling_proportion": 0.2969,
+    "zero_score_count": 31,
+    "active_seconds_median": 226.0,
+    "active_under_60s_count": 144,
+    "wall_over_one_hour_count": 101,
+    "prior_first_graded_quiz_count_available": 1217,
+    "single_attempt_students": 14
+  },
+  "first_graded_excluded_from_primary_model_due_to_submission_type": 8,
+  "combined": {
+    "descriptive": {
+      "attempts": 1474,
+      "students": 242,
+      "quizzes": 14,
+      "mean_score": 7.6717,
+      "sd_score": 2.7563,
+      "median_score": 8.75,
+      "ceiling_count": 440,
+      "ceiling_proportion": 0.2985,
+      "zero_score_count": 24,
+      "active_seconds_median": 227.0,
+      "active_under_60s_count": 138,
+      "wall_over_one_hour_count": 93,
+      "prior_first_graded_quiz_count_available": 1216,
+      "single_attempt_students": 8
+    },
+    "group_cv": {
+      "quiz_only": {
+        "rmse": 2.5048,
+        "mae": 1.8838,
+        "r2": 0.1736
+      },
+      "quiz_and_pre_quiz_resource_views": {
+        "rmse": 2.5077,
+        "mae": 1.9045,
+        "r2": 0.1717
+      },
+      "quiz_and_active_time": {
+        "rmse": 2.1981,
+        "mae": 1.6914,
+        "r2": 0.3636
+      },
+      "quiz_and_full_session": {
+        "rmse": 1.9575,
+        "mae": 1.4798,
+        "r2": 0.4953
+      },
+      "quiz_full_session_and_signatures": {
+        "rmse": 1.8477,
+        "mae": 1.3658,
+        "r2": 0.5503
+      }
+    },
+    "paired_differences": {
+      "full_session_vs_quiz_only": {
+        "rmse_reduction": 0.5473,
+        "fixed_oof_student_bootstrap_percentile_ci": [
+          0.388,
+          0.7269
+        ]
+      },
+      "full_session_vs_active_time": {
+        "rmse_reduction": 0.2406,
+        "fixed_oof_student_bootstrap_percentile_ci": [
+          0.1875,
+          0.2965
+        ]
+      },
+      "signatures_vs_full_session": {
+        "rmse_reduction": 0.1098,
+        "fixed_oof_student_bootstrap_percentile_ci": [
+          0.0649,
+          0.159
+        ]
+      }
+    },
+    "history_subset_attempts": 1216,
+    "history_subset_group_cv": {
+      "quiz_and_prior": {
+        "rmse": 2.0218,
+        "mae": 1.4217,
+        "r2": 0.5053
+      },
+      "quiz_prior_and_pre_quiz_resource_views": {
+        "rmse": 2.0274,
+        "mae": 1.4266,
+        "r2": 0.5025
+      },
+      "quiz_prior_and_full_session": {
+        "rmse": 1.8313,
+        "mae": 1.2929,
+        "r2": 0.5941
+      }
+    },
+    "history_full_session_vs_prior": {
+      "rmse_reduction": 0.1905,
+      "fixed_oof_student_bootstrap_percentile_ci": [
+        0.1066,
+        0.2856
+      ]
+    }
+  },
+  "courses": {
+    "INT1319": {
+      "descriptive": {
+        "attempts": 719,
+        "students": 117,
+        "quizzes": 8,
+        "mean_score": 7.6531,
+        "sd_score": 2.986,
+        "median_score": 9.33,
+        "ceiling_count": 252,
+        "ceiling_proportion": 0.3505,
+        "zero_score_count": 20,
+        "active_seconds_median": 280.0,
+        "active_under_60s_count": 122,
+        "wall_over_one_hour_count": 45,
+        "prior_first_graded_quiz_count_available": 597,
+        "single_attempt_students": 8
+      },
+      "group_cv": {
+        "quiz_only": {
+          "rmse": 3.0124,
+          "mae": 2.4964,
+          "r2": -0.0192
+        },
+        "quiz_and_pre_quiz_resource_views": {
+          "rmse": 2.9616,
+          "mae": 2.4237,
+          "r2": 0.0149
+        },
+        "quiz_and_active_time": {
+          "rmse": 2.038,
+          "mae": 1.6077,
+          "r2": 0.5335
+        },
+        "quiz_and_full_session": {
+          "rmse": 1.9093,
+          "mae": 1.4917,
+          "r2": 0.5906
+        },
+        "quiz_full_session_and_signatures": {
+          "rmse": 1.7206,
+          "mae": 1.2974,
+          "r2": 0.6675
+        }
+      },
+      "paired_differences": {
+        "full_session_vs_quiz_only": {
+          "rmse_reduction": 1.1031,
+          "fixed_oof_student_bootstrap_percentile_ci": [
+            0.8237,
+            1.4023
+          ]
+        },
+        "full_session_vs_active_time": {
+          "rmse_reduction": 0.1287,
+          "fixed_oof_student_bootstrap_percentile_ci": [
+            0.0888,
+            0.1787
+          ]
+        },
+        "signatures_vs_full_session": {
+          "rmse_reduction": 0.1886,
+          "fixed_oof_student_bootstrap_percentile_ci": [
+            0.1039,
+            0.2896
+          ]
+        }
+      },
+      "history_subset_attempts": 597,
+      "history_subset_group_cv": {
+        "quiz_and_prior": {
+          "rmse": 1.9879,
+          "mae": 1.3241,
+          "r2": 0.5791
+        },
+        "quiz_prior_and_pre_quiz_resource_views": {
+          "rmse": 1.9889,
+          "mae": 1.3256,
+          "r2": 0.5787
+        },
+        "quiz_prior_and_full_session": {
+          "rmse": 1.6087,
+          "mae": 1.1236,
+          "r2": 0.7243
+        }
+      },
+      "history_full_session_vs_prior": {
+        "rmse_reduction": 0.3792,
+        "fixed_oof_student_bootstrap_percentile_ci": [
+          0.2056,
+          0.5529
+        ]
+      },
+      "unseen_student_and_quiz": {
+        "training_mean": {
+          "rmse": 3.0188,
+          "mae": 2.5087,
+          "r2": -0.0235
+        },
+        "full_session": {
+          "rmse": 2.7713,
+          "mae": 2.0312,
+          "r2": 0.1375
+        }
+      }
+    },
+    "MUL13151": {
+      "descriptive": {
+        "attempts": 755,
+        "students": 128,
+        "quizzes": 6,
+        "mean_score": 7.6894,
+        "sd_score": 2.5201,
+        "median_score": 8.75,
+        "ceiling_count": 188,
+        "ceiling_proportion": 0.249,
+        "zero_score_count": 4,
+        "active_seconds_median": 193.0,
+        "active_under_60s_count": 16,
+        "wall_over_one_hour_count": 48,
+        "prior_first_graded_quiz_count_available": 619,
+        "single_attempt_students": 0
+      },
+      "group_cv": {
+        "quiz_only": {
+          "rmse": 1.9048,
+          "mae": 1.3041,
+          "r2": 0.4279
+        },
+        "quiz_and_pre_quiz_resource_views": {
+          "rmse": 1.9104,
+          "mae": 1.3226,
+          "r2": 0.4246
+        },
+        "quiz_and_active_time": {
+          "rmse": 1.9057,
+          "mae": 1.3112,
+          "r2": 0.4274
+        },
+        "quiz_and_full_session": {
+          "rmse": 1.8884,
+          "mae": 1.3002,
+          "r2": 0.4377
+        },
+        "quiz_full_session_and_signatures": {
+          "rmse": 1.8716,
+          "mae": 1.3149,
+          "r2": 0.4477
+        }
+      },
+      "paired_differences": {
+        "full_session_vs_quiz_only": {
+          "rmse_reduction": 0.0164,
+          "fixed_oof_student_bootstrap_percentile_ci": [
+            -0.0125,
+            0.0445
+          ]
+        },
+        "full_session_vs_active_time": {
+          "rmse_reduction": 0.0173,
+          "fixed_oof_student_bootstrap_percentile_ci": [
+            -0.0096,
+            0.0477
+          ]
+        },
+        "signatures_vs_full_session": {
+          "rmse_reduction": 0.0169,
+          "fixed_oof_student_bootstrap_percentile_ci": [
+            -0.0239,
+            0.0552
+          ]
+        }
+      },
+      "history_subset_attempts": 619,
+      "history_subset_group_cv": {
+        "quiz_and_prior": {
+          "rmse": 1.9842,
+          "mae": 1.4141,
+          "r2": 0.4508
+        },
+        "quiz_prior_and_pre_quiz_resource_views": {
+          "rmse": 1.9773,
+          "mae": 1.4036,
+          "r2": 0.4546
+        },
+        "quiz_prior_and_full_session": {
+          "rmse": 1.9622,
+          "mae": 1.3958,
+          "r2": 0.4629
+        }
+      },
+      "history_full_session_vs_prior": {
+        "rmse_reduction": 0.022,
+        "fixed_oof_student_bootstrap_percentile_ci": [
+          -0.0097,
+          0.0517
+        ]
+      },
+      "unseen_student_and_quiz": {
+        "training_mean": {
+          "rmse": 2.7479,
+          "mae": 2.172,
+          "r2": -0.1906
+        },
+        "full_session": {
+          "rmse": 3.1339,
+          "mae": 2.3938,
+          "r2": -0.5485
+        }
+      }
+    }
+  },
+  "cross_course_unseen_students": {
+    "INT1319_to_MUL13151": {
+      "test_attempt_count": 737,
+      "training_mean": {
+        "rmse": 2.5226,
+        "mae": 2.0184,
+        "r2": -0.0002
+      },
+      "full_session": {
+        "rmse": 2.7542,
+        "mae": 2.0311,
+        "r2": -0.1923
+      }
+    },
+    "MUL13151_to_INT1319": {
+      "test_attempt_count": 704,
+      "training_mean": {
+        "rmse": 2.9914,
+        "mae": 2.468,
+        "r2": -0.0005
+      },
+      "full_session": {
+        "rmse": 2.6769,
+        "mae": 2.0956,
+        "r2": 0.1988
+      }
+    }
+  },
+  "sensitivity_no_short_or_long_first_attempts": {
+    "combined": {
+      "attempts": 1243,
+      "group_cv": {
+        "quiz_only": {
+          "rmse": 2.1556,
+          "mae": 1.5598,
+          "r2": 0.245
+        },
+        "quiz_and_pre_quiz_resource_views": {
+          "rmse": 2.1592,
+          "mae": 1.5781,
+          "r2": 0.2424
+        },
+        "quiz_and_active_time": {
+          "rmse": 2.0282,
+          "mae": 1.489,
+          "r2": 0.3316
+        },
+        "quiz_and_full_session": {
+          "rmse": 1.8638,
+          "mae": 1.3674,
+          "r2": 0.4356
+        },
+        "quiz_full_session_and_signatures": {
+          "rmse": 1.8275,
+          "mae": 1.3369,
+          "r2": 0.4574
+        }
+      }
+    },
+    "INT1319": {
+      "attempts": 552,
+      "group_cv": {
+        "quiz_only": {
+          "rmse": 2.4461,
+          "mae": 1.9217,
+          "r2": -0.0066
+        },
+        "quiz_and_pre_quiz_resource_views": {
+          "rmse": 2.4153,
+          "mae": 1.8801,
+          "r2": 0.0186
+        },
+        "quiz_and_active_time": {
+          "rmse": 1.7752,
+          "mae": 1.3771,
+          "r2": 0.4698
+        },
+        "quiz_and_full_session": {
+          "rmse": 1.6412,
+          "mae": 1.2602,
+          "r2": 0.5469
+        },
+        "quiz_full_session_and_signatures": {
+          "rmse": 1.5947,
+          "mae": 1.1926,
+          "r2": 0.5722
+        }
+      }
+    },
+    "MUL13151": {
+      "attempts": 691,
+      "group_cv": {
+        "quiz_only": {
+          "rmse": 1.8694,
+          "mae": 1.2686,
+          "r2": 0.4359
+        },
+        "quiz_and_pre_quiz_resource_views": {
+          "rmse": 1.886,
+          "mae": 1.2968,
+          "r2": 0.4258
+        },
+        "quiz_and_active_time": {
+          "rmse": 1.861,
+          "mae": 1.2749,
+          "r2": 0.4409
+        },
+        "quiz_and_full_session": {
+          "rmse": 1.8516,
+          "mae": 1.2711,
+          "r2": 0.4466
+        },
+        "quiz_full_session_and_signatures": {
+          "rmse": 1.8383,
+          "mae": 1.2799,
+          "r2": 0.4545
+        }
+      }
+    }
+  }
+}

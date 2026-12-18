@@ -1,0 +1,119 @@
+{
+    "courses":  {
+                    "INT1319":  {
+                                    "course_name":  "Hệ điều hành",
+                                    "quizzes":  [
+                                                    {
+                                                        "quiz_id":  "INT1319_Q1_chuong1",
+                                                        "cmid":  "133",
+                                                        "title":  "1.4. Bài tập chương 1",
+                                                        "type":  "practice",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q2_chuong2",
+                                                        "cmid":  "134",
+                                                        "title":  "2.4. Bài tập cuối chương",
+                                                        "type":  "practice",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q3_chuong3",
+                                                        "cmid":  "135",
+                                                        "title":  "3.3. Bài tập cuối chương",
+                                                        "type":  "practice",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q4_ontap_ck",
+                                                        "cmid":  "95",
+                                                        "title":  "Đề ôn tập cuối khóa",
+                                                        "type":  "revision",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q5_ontap_1",
+                                                        "cmid":  "136",
+                                                        "title":  "Đề ôn tập số 1",
+                                                        "type":  "revision",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q6_ontap_2",
+                                                        "cmid":  "137",
+                                                        "title":  "Đề ôn tập số 2",
+                                                        "type":  "revision",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q7_thithu_1",
+                                                        "cmid":  "138",
+                                                        "title":  "Đề thi thử số 1",
+                                                        "type":  "mock_exam",
+                                                        "auto_graded":  true
+                                                    },
+                                                    {
+                                                        "quiz_id":  "INT1319_Q8_thithu_2",
+                                                        "cmid":  "139",
+                                                        "title":  "Đề thi thử số 2",
+                                                        "type":  "mock_exam",
+                                                        "auto_graded":  true
+                                                    }
+                                                ]
+                                },
+                    "MUL13151":  {
+                                     "course_name":  "Thiết kế tương tác Đa phương tiện",
+                                     "quizzes":  [
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q1_chuong1",
+                                                         "cmid":  "102",
+                                                         "title":  "1.4. Bài tập chương 1",
+                                                         "type":  "practice",
+                                                         "auto_graded":  true
+                                                     },
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q2_nghiencuu",
+                                                         "cmid":  "109",
+                                                         "title":  "Các hoạt động nghiên cứu",
+                                                         "type":  "practice",
+                                                         "auto_graded":  true
+                                                     },
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q3_pp_nghiencuu",
+                                                         "cmid":  "111",
+                                                         "title":  "[Bài tập] Các phương pháp nghiên cứu người dùng",
+                                                         "type":  "practice",
+                                                         "auto_graded":  true
+                                                     },
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q4_tuyenbo",
+                                                         "cmid":  "113",
+                                                         "title":  "[Bài tập] Tuyên bố vấn đề",
+                                                         "type":  "practice",
+                                                         "auto_graded":  true
+                                                     },
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q5_flowchart",
+                                                         "cmid":  "119",
+                                                         "title":  "Thực hành xây dựng flowchart",
+                                                         "type":  "practice",
+                                                         "auto_graded":  true
+                                                     },
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q6_wireframe",
+                                                         "cmid":  "125",
+                                                         "title":  "4.2. Bài tập xây dựng Wireframe và tạo Prototype",
+                                                         "type":  "manual_essay",
+                                                         "auto_graded":  false
+                                                     },
+                                                     {
+                                                         "quiz_id":  "MUL13151_Q7_ketthuc",
+                                                         "cmid":  "131",
+                                                         "title":  "Bài tập kết thúc khoá học",
+                                                         "type":  "final_exam",
+                                                         "auto_graded":  true
+                                                     }
+                                                 ]
+                                 }
+                }
+}

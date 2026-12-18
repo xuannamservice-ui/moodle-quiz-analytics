@@ -1,0 +1,15 @@
+﻿quiz_id,course_code,quiz_title,quiz_type
+int1319_q1_chuong1,INT1319,1.4. Bài tập chương 1,practice
+int1319_q2_chuong2,INT1319,2.4. Bài tập cuối chương,practice
+int1319_q3_chuong3,INT1319,3.3. Bài tập cuối chương,practice
+int1319_q4_ontap_ck,INT1319,Đề ôn tập cuối khóa,revision
+int1319_q5_ontap_1,INT1319,Đề ôn tập số 1,revision
+int1319_q6_ontap_2,INT1319,Đề ôn tập số 2,revision
+int1319_q7_thithu_1,INT1319,Đề thi thử số 1,mock_exam
+int1319_q8_thithu_2,INT1319,Đề thi thử số 2,mock_exam
+mul13151_q1_chuong1,MUL13151,1.4. Bài tập chương 1,practice
+mul13151_q2_nghiencuu,MUL13151,Các hoạt động nghiên cứu,practice
+mul13151_q3_pp_nghiencuu,MUL13151,[Bài tập] Các phương pháp nghiên cứu người dùng,practice
+mul13151_q4_tuyenbo,MUL13151,[Bài tập] Tuyên bố vấn đề,practice
+mul13151_q5_flowchart,MUL13151,Thực hành xây dựng flowchart,practice
+mul13151_q7_ketthuc,MUL13151,Bài tập kết thúc khoá học,final_exam

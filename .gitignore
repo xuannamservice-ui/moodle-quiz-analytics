@@ -1,0 +1,14 @@
+private/
+data/raw/
+archive/
+case_study/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Generated outputs and controlled Moodle materials
+/data/raw_anonymized/
+/data/processed/
+/results/
+*.key
