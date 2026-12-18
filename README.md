@@ -10,4 +10,4 @@ Mã dựng dữ liệu và phân tích của bản này nằm trong `moodle_real
 
 ## Gaze và Posture
 
-[moodle_gp](moodle_gp/README.md) gồm các bảng Gaze/Posture đã chuẩn hóa, báo cáo kiểm tra và mã tái lập. Bộ này dùng mã phiên và mã sinh viên riêng. Metadata ghi nhãn nguồn và trạng thái xác minh phép đo từ webcam.
+[Bảng Gaze/Posture](moodle_gp/) · [Kiểm tra chất lượng](moodle_gp/quality_audit.json)
