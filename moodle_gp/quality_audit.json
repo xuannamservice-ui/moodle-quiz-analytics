@@ -15,7 +15,28 @@
   "complete_sessions_with_posture_any_outside_component_bounds": 752,
   "sessions_failing_source_frame_quality": 2,
   "sessions_with_source_revisit_mismatch": 1802,
-  "sessions_with_finish_before_start": 0,
+  "session_sort": [
+    "simulated_course_code",
+    "simulated_student_id",
+    "session_order_in_course"
+  ],
+  "source_order_checks": {
+    "session_order_in_course": "Ranks source start times within each student and course; completion time and session key break ties.",
+    "source_session_order_in_course": "Original value; repeated values may refer to different attempts of the same quiz.",
+    "overlaps_previous_session": "The session started before the latest completion time among earlier-started sessions of the same student and course.",
+    "earlier_other_quiz_count_by_time": "Distinct other quizzes with at least one completed attempt strictly before the current source start time."
+  },
+  "source_order_validation": {
+    "sessions_with_source_course_order_mismatch": 1809,
+    "sessions_with_repeated_source_course_order": 1079,
+    "sessions_overlapping_a_previous_session": 21,
+    "sessions_with_attempt_number_order_mismatch": 0,
+    "sessions_with_first_flag_mismatch": 0,
+    "sessions_with_finish_before_start": 0,
+    "sessions_with_source_prior_quiz_count_mismatch": 57
+  },
+  "students_with_source_course_order_mismatch": 288,
+  "students_with_overlapping_sessions": 16,
   "eligible_gaze_sessions": 2314,
   "eligible_posture_any_sessions": 1551,
   "first_eligible_gaze_sessions": 1714,
