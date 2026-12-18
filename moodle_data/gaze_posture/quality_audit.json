@@ -10,17 +10,17 @@
     0.35
   ],
   "correlations_with_quiz_adjusted_score": {
-    "gaze_away_share": -0.0933,
-    "gaze_down_share": -0.0169,
-    "face_absent_share": -0.0486,
-    "gaze_away_or_down_share": -0.0675,
-    "posture_any_share": -0.2609
+    "gaze_away_share": -0.1081,
+    "gaze_down_share": 0.0487,
+    "face_absent_share": -0.074,
+    "gaze_away_or_down_share": -0.0277,
+    "posture_any_share": -0.2401
   },
   "sessions_with_invalid_gaze_components": 0,
   "sessions_without_prior_score": 264,
   "sessions_with_missing_posture_component_or_any": 0,
   "complete_sessions_with_posture_any_outside_component_bounds": 0,
-  "sessions_failing_source_frame_quality": 0,
+  "sessions_failing_source_frame_quality": 24,
   "sessions_with_source_revisit_mismatch": 0,
   "session_sort": [
     "synthetic_course_code",
@@ -40,14 +40,14 @@
     "sessions_with_attempt_number_order_mismatch": 0,
     "sessions_with_first_flag_mismatch": 0,
     "sessions_with_finish_before_start": 0,
-    "sessions_with_source_prior_quiz_count_mismatch": 835
+    "sessions_with_source_prior_quiz_count_mismatch": 0
   },
   "students_with_source_course_order_mismatch": 0,
   "students_with_overlapping_sessions": 31,
-  "eligible_gaze_sessions": 1974,
-  "eligible_posture_any_sessions": 1974,
-  "first_eligible_gaze_sessions": 1482,
-  "first_eligible_posture_any_sessions": 1482,
+  "eligible_gaze_sessions": 1950,
+  "eligible_posture_any_sessions": 1950,
+  "first_eligible_gaze_sessions": 1467,
+  "first_eligible_posture_any_sessions": 1467,
   "posture_any_audit_rounding_tolerance": 0.001,
   "webcam_capture_verification": "unverified",
   "source_data_label": "synthetic_cohort_gp"
