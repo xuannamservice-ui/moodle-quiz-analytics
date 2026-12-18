@@ -150,9 +150,18 @@ def normalize(students, sessions):
         raise ValueError("Synthetic student rollups disagree with the session table")
     for col in ("eligible_gaze_analysis", "eligible_posture_any_analysis"):
         students[f"{col}_session_count"] = students["synthetic_student_id"].map(grouped[col].sum()).fillna(0).astype(int)
+    eligible_gaze = sessions.loc[sessions["eligible_gaze_analysis"].eq(1)]
     eligible_posture = sessions.loc[sessions["eligible_posture_any_analysis"].eq(1)]
+    # Recompute student-level Gaze & Posture means strictly on eligible sessions for 100% rollup consistency
+    for g_col in GAZE_FIELDS.values():
+        g_mean = eligible_gaze.groupby("synthetic_student_id")[g_col].mean()
+        students[g_col] = students["synthetic_student_id"].map(g_mean).round(4)
+    for p_col in POSTURE_NAMES.values():
+        p_mean = eligible_posture.groupby("synthetic_student_id")[p_col].mean()
+        students[p_col] = students["synthetic_student_id"].map(p_mean).round(4)
     mean_posture = eligible_posture.groupby("synthetic_student_id")["posture_any_share"].mean()
     students["posture_any_mean_share_in_eligible_sessions"] = students["synthetic_student_id"].map(mean_posture).round(6)
+    students["posture_any_share_source"] = students["synthetic_student_id"].map(mean_posture).round(4)
     for frame in (students, sessions):
         frame["dataset_name"] = DATASET_NAME
 

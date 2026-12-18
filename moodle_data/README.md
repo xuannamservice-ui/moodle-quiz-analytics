@@ -23,7 +23,7 @@ Mở `sessions_review.csv` (hoặc bản đầy đủ `sessions.csv`) và lọc 
 - Các cột `gaze_away_share`, `gaze_down_share`, `face_absent_share`, `gaze_away_plus_down_share` là tỷ lệ ánh mắt; các cột `posture_p1_share`..`posture_p6b_share` và `posture_any_share` là tỷ lệ tư thế.
 - Chọn `eligible_gaze_analysis = 1` khi xem các biến gaze đã qua kiểm tra chất lượng khung hình.
 - Chọn `eligible_posture_any_analysis = 1` khi dùng `posture_any_share`.
-- Nếu một phiên có `overlaps_previous_session = 1`, nó bắt đầu khi một phiên trước của cùng hồ sơ trong môn chưa đóng tab. [Kiểm tra chất lượng Gaze/Posture](gaze_posture/quality_audit.json)
+- Nếu một phiên có `overlaps_previous_session = 1`, nó bắt đầu khi một phiên trước của cùng hồ sơ trong môn chưa đóng tab. [Kiểm tra chất lượng Gaze/Posture](gaze_posture/quality_audit.json) · [Từ điển cột Gaze/Posture](gaze_posture/data_dictionary.csv)
 
 ## Đọc hai nguồn cùng nhau
 

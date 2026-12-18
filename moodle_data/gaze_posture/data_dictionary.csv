@@ -1,0 +1,264 @@
+﻿table,column,type,description
+students.csv,synthetic_student_id,string,Pseudonymized synthetic learner ID (sgp_0001 to sgp_0335; separate key space from public quiz student_id)
+students.csv,synthetic_course_code,string,Course code (INT1319 or MUL13151)
+students.csv,enrolled_courses,string,Semicolon-separated enrolled study courses among INT1319 and MUL13151
+students.csv,n_enrolled_courses,int (1/2),"Number of enrolled study courses (9 consented students dual-enrolled, 3 active in both)"
+students.csv,has_synthetic_sessions,int (0/1),"1 if learner completed >=1 graded quiz session (248 active, 87 consented inactive)"
+students.csv,active_courses,string,Courses where the learner completed >=1 graded quiz
+students.csv,empirical_log_profile,string,Empirical Moodle log-signature profile used to condition synthetic archetype assignment
+students.csv,archetype_code,string,Primary synthetic behavioral archetype (8 canonical categories)
+students.csv,archetype_label,string,Human-readable English label for archetype_code
+students.csv,archetype_secondary_code,string,Secondary blended behavioral archetype (28% mix weight)
+students.csv,lighting_level,string,"Room lighting condition affecting face-detector confidence (good, moderate, poor)"
+students.csv,glasses,int (0/1),1 if synthetic learner wears glasses
+students.csv,p_rush,float (0-1),Empirical rushing propensity across learner's attempts
+students.csv,chrono_hour,float (0-24),Learner's typical quiz hour of day
+students.csv,baseline_blink_rate,float (/min),Individual baseline blink rate per minute
+students.csv,fatigue_factor,float,Within-session time-on-task fatigue multiplier
+students.csv,mean_active_duration_sec,float (sec),Mean active quiz duration per attempt (gaps capped at 300 s)
+students.csv,mean_total_idle_sec,float (sec),Mean total idle seconds (>=30 s gaps) per attempt
+students.csv,mean_clicks_session,float,Mean Moodle quiz click events per attempt
+students.csv,mean_answer_updates,float,Mean answer save/update events per attempt
+students.csv,mean_questions_revisited,float,Mean revisited quiz pages per attempt
+students.csv,n_sessions,int,Total graded quiz sessions for this learner
+students.csv,n_first_attempts,int,Count of first graded attempts
+students.csv,mean_score_all,float (0-10),Mean quiz score across all sessions
+students.csv,gaze_away_share,float (0-1),Proportion of classifiable time gazing off-screen (away + absent); student table averages eligible sessions only
+students.csv,gaze_down_share,float (0-1),Proportion of classifiable time gazing downward (>20 deg pitch); student table averages eligible sessions only
+students.csv,face_absent_share,float (0-1),Proportion of classifiable time with no face detected (seat absence); strictly 0 when total_idle_seconds == 0
+students.csv,gaze_away_or_down_share,float (0-1),Combined off-screen or downward gaze share (gaze_away_share + gaze_down_share)
+students.csv,posture_p1_share,float (0-1),Posture P1 share (head flexion >20 deg)
+students.csv,posture_p2_share,float (0-1),Posture P2 share (slouch / neck-to-shoulder drop >20%)
+students.csv,posture_p3_share,float (0-1),Posture P3 share (lateral shoulder lean >10 deg)
+students.csv,posture_p4_share,float (0-1),Posture P4 share (hand on face / chin resting)
+students.csv,posture_p5_share,float (0-1),Posture P5 share (trunk rotation / shoulder width drop >25%)
+students.csv,posture_p6f_share,float (0-1),"Posture P6f share (leaning close to screen, IPD +20%; non-ergonomic distance cue)"
+students.csv,posture_p6b_share,float (0-1),"Posture P6b share (leaning back from screen, IPD -20%; non-ergonomic distance cue)"
+students.csv,posture_any_share_source,float (0-1),Raw source P_any value before quality gating
+students.csv,mean_G_away_episodes,float,Learner mean of session-level G_away_episodes
+students.csv,mean_G_away_seconds,float,Learner mean of session-level G_away_seconds
+students.csv,mean_G_down_episodes,float,Learner mean of session-level G_down_episodes
+students.csv,mean_G_down_seconds,float,Learner mean of session-level G_down_seconds
+students.csv,mean_classifiable_ratio,float,Learner mean of session-level classifiable_ratio
+students.csv,mean_invalid_share,float,Learner mean of session-level invalid_share
+students.csv,mean_away_per_min,float,Learner mean of session-level away_per_min
+students.csv,mean_away_mean_s,float,Learner mean of session-level away_mean_s
+students.csv,mean_down_per_min,float,Learner mean of session-level down_per_min
+students.csv,mean_down_mean_s,float,Learner mean of session-level down_mean_s
+students.csv,mean_side_index,float,Learner mean of session-level side_index
+students.csv,mean_blinks_per_min,float,Learner mean of session-level blinks_per_min
+students.csv,mean_posture_switch_per_min,float,Learner mean of session-level posture_switch_per_min
+students.csv,mean_away_third_1,float,Learner mean of session-level away_third_1
+students.csv,mean_away_third_2,float,Learner mean of session-level away_third_2
+students.csv,mean_away_third_3,float,Learner mean of session-level away_third_3
+students.csv,mean_true_offscreen_share,float (0-1),Learner mean latent ground-truth frame proportion (offscreen_share)
+students.csv,mean_true_down_share,float (0-1),Learner mean latent ground-truth frame proportion (down_share)
+students.csv,mean_true_phone_share,float (0-1),Learner mean latent ground-truth frame proportion (phone_share)
+students.csv,mean_true_paper_share,float (0-1),Learner mean latent ground-truth frame proportion (paper_share)
+students.csv,mean_true_think_share,float (0-1),Learner mean latent ground-truth frame proportion (think_share)
+students.csv,mean_first_score,float (0-10),Mean quiz score across first attempts
+students.csv,scenario_rho,float,Synthetic coupling parameter rho between latent distraction and within-quiz score (0.35)
+students.csv,data_source,string,Always synthetic_cohort_gp
+students.csv,is_synthetic,int (1),"Always 1 (trace-conditioned synthetic Gaze/Posture cohort, NOT empirical webcam recordings)"
+students.csv,eligible_gaze_analysis_session_count,int,Count of learner sessions with eligible_gaze_analysis == 1
+students.csv,eligible_posture_any_analysis_session_count,int,Count of learner sessions with eligible_posture_any_analysis == 1
+students.csv,posture_any_mean_share_in_eligible_sessions,float (0-1),Student mean posture_any_share across eligible_posture_any_analysis == 1 sessions
+students.csv,dataset_name,string,Always moodle_gp
+sessions.csv,synthetic_session_id,string,Pseudonymized synthetic session ID (sgx_000001 to sgx_001974)
+sessions.csv,synthetic_student_id,string,Pseudonymized synthetic learner ID (sgp_0001 to sgp_0335; separate key space from public quiz student_id)
+sessions.csv,synthetic_course_code,string,Course code (INT1319 or MUL13151)
+sessions.csv,synthetic_quiz_code,string,Synthetic quiz identifier matching the 14 Moodle quizzes (syn_<quiz_id>)
+sessions.csv,quiz_type,string,"Quiz category (practice, revision, mock_exam, final_exam)"
+sessions.csv,attempt_number,int,Attempt sequence number on this quiz (1 = first attempt)
+sessions.csv,is_first_attempt,int (0/1),"1 if first graded attempt on this quiz, 0 if retake"
+sessions.csv,synthetic_quiz_score,float (0-10),Quiz score aligned to the empirical Moodle quiz distribution
+sessions.csv,synthetic_quiz_max_score,float,Maximum possible quiz score (10.0)
+sessions.csv,wall_duration_sec,float (sec),Total elapsed wall-clock seconds from first to last quiz event
+sessions.csv,active_duration_sec,float (sec),Active quiz duration with inter-event gaps capped at 300 s
+sessions.csv,long_session_flag,int (0/1),1 if wall_duration_sec > 3600 s
+sessions.csv,n_clicks_session,int,Total Moodle quiz interaction events in session
+sessions.csv,n_page_views,int,Total quiz page view events in session
+sessions.csv,n_unique_pages,int,Count of distinct quiz pages viewed
+sessions.csv,synthetic_page_revisits_source,int,Count of revisited quiz pages from source table
+sessions.csv,n_answer_updates,int,Count of answer save/update events
+sessions.csv,n_autosaves,int,Count of Moodle autosave events
+sessions.csv,click_rate_per_min,float,Moodle quiz clicks per active minute
+sessions.csv,n_idle_periods_30s,int,Count of >=30 s event-free pauses in raw Moodle log
+sessions.csv,total_idle_seconds,float (sec),Total seconds inside >=30 s event-free pauses
+sessions.csv,n_long_breaks_30m,int,Count of breaks >=30 minutes within session
+sessions.csv,pre_video_views,int,Pre-quiz course video views
+sessions.csv,pre_slide_views,int,Pre-quiz course slide/file views
+sessions.csv,pre_page_other_views,int,Pre-quiz other course page views
+sessions.csv,pre_forum_events,int,Pre-quiz forum events
+sessions.csv,pre_total_course_events,int,Pre-quiz total course log events
+sessions.csv,pre_active_days,int,Distinct active course days prior to quiz start
+sessions.csv,pre_study_regularity,float (0-1),Pre-quiz study regularity index
+sessions.csv,source_session_order_in_course,int,Source session order prior to chronological tie-breaking
+sessions.csv,prior_quiz_mean_score,float (0-10),Mean score on learner's prior quizzes in the course
+sessions.csv,n_prior_quizzes,int,Count of distinct earlier completed quizzes in the course
+sessions.csv,blind_share,float (0-1),Share of active duration inside >=30 s log-blind gaps
+sessions.csv,log_median_gap,float,log(1 + median inter-event gap in seconds)
+sessions.csv,burstiness,float (-1 to 1),Inter-event burstiness index
+sessions.csv,first_answer_latency,float (0-1),Relative latency from attempt start to first saved answer
+sessions.csv,front_load,float (0-1),Share of answer updates in first half of attempt
+sessions.csv,end_rush,float (0-1),Share of answer updates in final 20% of attempt
+sessions.csv,linearity,float (0-1),Share of sequential forward page transitions
+sessions.csv,backtrack_rate,float (0-1),Share of backward page transitions
+sessions.csv,jump_rate,float (0-1),Share of non-adjacent page jumps
+sessions.csv,check_after_summary,float (0-1),Indicator of returning to questions after viewing summary page
+sessions.csv,updates_per_page,float,Answer updates per unique quiz page
+sessions.csv,cluster_id,"int (0/1/2, nullable)",Empirical k-means log-signature cluster ID
+sessions.csv,profile_code,string,Empirical Moodle log-signature profile code
+sessions.csv,profile_label,string,English description of empirical log-signature profile
+sessions.csv,assignment_status,string,Empirical log-signature cluster assignment status
+sessions.csv,clarity_tier,string,"Cluster margin clarity tier (clear, moderate, borderline, unassigned)"
+sessions.csv,cluster_margin,float,Normalized margin to second-nearest empirical log-signature centroid
+sessions.csv,hour,int (0-23),Hour of day when attempt started
+sessions.csv,lighting_level,string,"Room lighting condition affecting face-detector confidence (good, moderate, poor)"
+sessions.csv,night,int (0/1),1 if attempt started at night (22:00-04:59)
+sessions.csv,synthetic_rushed,int (0/1),1 if session falls in empirical rushed low-duration tail
+sessions.csv,synthetic_distraction,float,Latent synthetic distraction z-score coupled at scenario_rho = 0.35
+sessions.csv,synthetic_truth_offscreen_share,float (0-1),Latent synthetic ground-truth frame proportion (offscreen_share) prior to gprules classification
+sessions.csv,synthetic_truth_down_share,float (0-1),Latent synthetic ground-truth frame proportion (down_share) prior to gprules classification
+sessions.csv,synthetic_truth_phone_share,float (0-1),Latent synthetic ground-truth frame proportion (phone_share) prior to gprules classification
+sessions.csv,synthetic_truth_paper_share,float (0-1),Latent synthetic ground-truth frame proportion (paper_share) prior to gprules classification
+sessions.csv,synthetic_truth_think_share,float (0-1),Latent synthetic ground-truth frame proportion (think_share) prior to gprules classification
+sessions.csv,synthetic_truth_P1_share,float (0-1),Latent synthetic ground-truth frame proportion (P1_share) prior to gprules classification
+sessions.csv,synthetic_truth_P2_share,float (0-1),Latent synthetic ground-truth frame proportion (P2_share) prior to gprules classification
+sessions.csv,synthetic_truth_P3_share,float (0-1),Latent synthetic ground-truth frame proportion (P3_share) prior to gprules classification
+sessions.csv,synthetic_truth_P4_share,float (0-1),Latent synthetic ground-truth frame proportion (P4_share) prior to gprules classification
+sessions.csv,synthetic_truth_P5_share,float (0-1),Latent synthetic ground-truth frame proportion (P5_share) prior to gprules classification
+sessions.csv,synthetic_truth_P6f_share,float (0-1),Latent synthetic ground-truth frame proportion (P6f_share) prior to gprules classification
+sessions.csv,synthetic_truth_P6b_share,float (0-1),Latent synthetic ground-truth frame proportion (P6b_share) prior to gprules classification
+sessions.csv,gaze_away_share,float (0-1),Proportion of classifiable time gazing off-screen (away + absent); student table averages eligible sessions only
+sessions.csv,gaze_down_share,float (0-1),Proportion of classifiable time gazing downward (>20 deg pitch); student table averages eligible sessions only
+sessions.csv,gaze_away_or_down_share,float (0-1),Combined off-screen or downward gaze share (gaze_away_share + gaze_down_share)
+sessions.csv,face_absent_share,float (0-1),Proportion of classifiable time with no face detected (seat absence); strictly 0 when total_idle_seconds == 0
+sessions.csv,G_away_episodes,int,Count of off-screen gaze episodes lasting >=1.0 s
+sessions.csv,G_away_seconds,float (sec),Total seconds in off-screen gaze episodes
+sessions.csv,G_down_episodes,int,Count of downward gaze episodes lasting >=1.0 s
+sessions.csv,G_down_seconds,float (sec),Total seconds in downward gaze episodes
+sessions.csv,posture_p1_share,float (0-1),Posture P1 share (head flexion >20 deg)
+sessions.csv,posture_p2_share,float (0-1),Posture P2 share (slouch / neck-to-shoulder drop >20%)
+sessions.csv,posture_p3_share,float (0-1),Posture P3 share (lateral shoulder lean >10 deg)
+sessions.csv,posture_p4_share,float (0-1),Posture P4 share (hand on face / chin resting)
+sessions.csv,posture_p5_share,float (0-1),Posture P5 share (trunk rotation / shoulder width drop >25%)
+sessions.csv,posture_p6f_share,float (0-1),"Posture P6f share (leaning close to screen, IPD +20%; non-ergonomic distance cue)"
+sessions.csv,posture_p6b_share,float (0-1),"Posture P6b share (leaning back from screen, IPD -20%; non-ergonomic distance cue)"
+sessions.csv,posture_any_share_source,float (0-1),Raw source P_any value before quality gating
+sessions.csv,classifiable_ratio,float (0-1),Proportion of 10-FPS frames with valid/classifiable gaze and posture
+sessions.csv,source_frame_quality_eligible,int (0/1),1 if classifiable_ratio >= 0.70 from gprules.classify
+sessions.csv,away_per_min,float (/min),Off-screen gaze episodes per active minute
+sessions.csv,away_mean_s,float (sec),Mean duration of off-screen gaze episodes
+sessions.csv,down_per_min,float (/min),Downward gaze episodes per active minute
+sessions.csv,down_mean_s,float (sec),Mean duration of downward gaze episodes
+sessions.csv,side_index,float (-1 to 1),Left/right horizontal gaze asymmetry index
+sessions.csv,blinks_per_min,float (/min),Detected blink rate per active minute
+sessions.csv,posture_switch_per_min,float (/min),Posture state transitions per active minute
+sessions.csv,invalid_share,float (0-1),Proportion of unclassifiable/low-confidence frames (1 - classifiable_ratio)
+sessions.csv,away_third_1,float (0-1),Off-screen gaze share in first third of session
+sessions.csv,away_third_2,float (0-1),Off-screen gaze share in middle third of session
+sessions.csv,away_third_3,float (0-1),Off-screen gaze share in final third of session
+sessions.csv,archetype_code,string,Primary synthetic behavioral archetype (8 canonical categories)
+sessions.csv,archetype_label,string,Human-readable English label for archetype_code
+sessions.csv,archetype_secondary_code,string,Secondary blended behavioral archetype (28% mix weight)
+sessions.csv,scenario_rho,float,Synthetic coupling parameter rho between latent distraction and within-quiz score (0.35)
+sessions.csv,data_source,string,Always synthetic_cohort_gp
+sessions.csv,is_synthetic,int (1),"Always 1 (trace-conditioned synthetic Gaze/Posture cohort, NOT empirical webcam recordings)"
+sessions.csv,session_order_in_course,int,Chronological session order within learner and course
+sessions.csv,earlier_other_quiz_count_by_time,int,Distinct other quizzes completed strictly before session start
+sessions.csv,source_course_order_differs,int (0/1),1 if source session order differs from start-time rank
+sessions.csv,source_course_order_repeated,int (0/1),1 if source session order repeats within student-course
+sessions.csv,overlaps_previous_session,int (0/1),1 if attempt started before an earlier-started attempt finished (open Moodle tab overlap)
+sessions.csv,attempt_number_differs_from_start_order,int (0/1),1 if attempt_number disagrees with start-time order
+sessions.csv,first_flag_differs_from_attempt_number,int (0/1),1 if is_first_attempt disagrees with attempt_number == 1
+sessions.csv,finish_before_start,int (0/1),1 if completion timestamp precedes start timestamp
+sessions.csv,source_prior_quiz_count_differs,int (0/1),1 if n_prior_quizzes disagrees with earlier_other_quiz_count_by_time
+sessions.csv,posture_component_or_any_missing,int (0/1),1 if any posture component or P_any is missing
+sessions.csv,posture_any_outside_component_bounds,int (0/1),1 if P_any violates ergonomic P1-P5 component bounds
+sessions.csv,posture_any_share,float (0-1),Proportion of time in any ergonomic posture flag P1-P5 (validated against component bounds)
+sessions.csv,eligible_gaze_analysis,int (0/1),1 if session passes frame quality (classifiable_ratio >= 0.70) and gaze component consistency checks
+sessions.csv,eligible_posture_any_analysis,int (0/1),1 if session passes frame quality and posture P1-P5 component consistency checks
+sessions.csv,synthetic_page_revisits_from_view_counts,int,Recomputed page revisits (n_page_views - n_unique_pages)
+sessions.csv,page_revisit_source_mismatch,int (0/1),1 if source revisit count differs from n_page_views - n_unique_pages
+sessions.csv,dataset_name,string,Always moodle_gp
+students_review.csv,synthetic_student_id,string,Pseudonymized synthetic learner ID (sgp_0001 to sgp_0335; separate key space from public quiz student_id)
+students_review.csv,synthetic_course_code,string,Course code (INT1319 or MUL13151)
+students_review.csv,has_synthetic_sessions,int (0/1),"1 if learner completed >=1 graded quiz session (248 active, 87 consented inactive)"
+students_review.csv,n_sessions,int,Total graded quiz sessions for this learner
+students_review.csv,eligible_gaze_analysis_session_count,int,Count of learner sessions with eligible_gaze_analysis == 1
+students_review.csv,eligible_posture_any_analysis_session_count,int,Count of learner sessions with eligible_posture_any_analysis == 1
+students_review.csv,archetype_code,string,Primary synthetic behavioral archetype (8 canonical categories)
+students_review.csv,scenario_rho,float,Synthetic coupling parameter rho between latent distraction and within-quiz score (0.35)
+students_review.csv,gaze_away_share,float (0-1),Proportion of classifiable time gazing off-screen (away + absent); student table averages eligible sessions only
+students_review.csv,gaze_down_share,float (0-1),Proportion of classifiable time gazing downward (>20 deg pitch); student table averages eligible sessions only
+students_review.csv,face_absent_share,float (0-1),Proportion of classifiable time with no face detected (seat absence); strictly 0 when total_idle_seconds == 0
+students_review.csv,gaze_away_plus_down_share,float (0-1),Combined off-screen or downward gaze share (gaze_away_share + gaze_down_share)
+students_review.csv,posture_p1_share,float (0-1),Posture P1 share (head flexion >20 deg)
+students_review.csv,posture_p2_share,float (0-1),Posture P2 share (slouch / neck-to-shoulder drop >20%)
+students_review.csv,posture_p3_share,float (0-1),Posture P3 share (lateral shoulder lean >10 deg)
+students_review.csv,posture_p4_share,float (0-1),Posture P4 share (hand on face / chin resting)
+students_review.csv,posture_p5_share,float (0-1),Posture P5 share (trunk rotation / shoulder width drop >25%)
+students_review.csv,posture_p6f_share,float (0-1),"Posture P6f share (leaning close to screen, IPD +20%; non-ergonomic distance cue)"
+students_review.csv,posture_p6b_share,float (0-1),"Posture P6b share (leaning back from screen, IPD -20%; non-ergonomic distance cue)"
+students_review.csv,posture_any_mean_share_in_eligible_sessions,float (0-1),Student mean posture_any_share across eligible_posture_any_analysis == 1 sessions
+students_review.csv,source_is_synthetic,int (1),"Always 1 (trace-conditioned synthetic Gaze/Posture cohort, NOT empirical webcam recordings)"
+students_review.csv,dataset_name,string,Always moodle_gp
+students_review.csv,source_data_label,string,Always synthetic_cohort_gp
+students_review.csv,capture_verification,string,Always unverified (indicates synthetic generation rather than verified live webcam capture)
+sessions_review.csv,synthetic_session_id,string,Pseudonymized synthetic session ID (sgx_000001 to sgx_001974)
+sessions_review.csv,synthetic_student_id,string,Pseudonymized synthetic learner ID (sgp_0001 to sgp_0335; separate key space from public quiz student_id)
+sessions_review.csv,synthetic_course_code,string,Course code (INT1319 or MUL13151)
+sessions_review.csv,synthetic_quiz_code,string,Synthetic quiz identifier matching the 14 Moodle quizzes (syn_<quiz_id>)
+sessions_review.csv,session_order_in_course,int,Chronological session order within learner and course
+sessions_review.csv,source_session_order_in_course,int,Source session order prior to chronological tie-breaking
+sessions_review.csv,attempt_number,int,Attempt sequence number on this quiz (1 = first attempt)
+sessions_review.csv,is_first_attempt,int (0/1),"1 if first graded attempt on this quiz, 0 if retake"
+sessions_review.csv,synthetic_quiz_score,float (0-10),Quiz score aligned to the empirical Moodle quiz distribution
+sessions_review.csv,archetype_code,string,Primary synthetic behavioral archetype (8 canonical categories)
+sessions_review.csv,scenario_rho,float,Synthetic coupling parameter rho between latent distraction and within-quiz score (0.35)
+sessions_review.csv,source_course_order_differs,int (0/1),1 if source session order differs from start-time rank
+sessions_review.csv,source_course_order_repeated,int (0/1),1 if source session order repeats within student-course
+sessions_review.csv,overlaps_previous_session,int (0/1),1 if attempt started before an earlier-started attempt finished (open Moodle tab overlap)
+sessions_review.csv,attempt_number_differs_from_start_order,int (0/1),1 if attempt_number disagrees with start-time order
+sessions_review.csv,first_flag_differs_from_attempt_number,int (0/1),1 if is_first_attempt disagrees with attempt_number == 1
+sessions_review.csv,finish_before_start,int (0/1),1 if completion timestamp precedes start timestamp
+sessions_review.csv,source_prior_quiz_count_differs,int (0/1),1 if n_prior_quizzes disagrees with earlier_other_quiz_count_by_time
+sessions_review.csv,classifiable_ratio,float (0-1),Proportion of 10-FPS frames with valid/classifiable gaze and posture
+sessions_review.csv,source_frame_quality_eligible,int (0/1),1 if classifiable_ratio >= 0.70 from gprules.classify
+sessions_review.csv,eligible_gaze_analysis,int (0/1),1 if session passes frame quality (classifiable_ratio >= 0.70) and gaze component consistency checks
+sessions_review.csv,eligible_posture_any_analysis,int (0/1),1 if session passes frame quality and posture P1-P5 component consistency checks
+sessions_review.csv,gaze_away_share,float (0-1),Proportion of classifiable time gazing off-screen (away + absent); student table averages eligible sessions only
+sessions_review.csv,gaze_down_share,float (0-1),Proportion of classifiable time gazing downward (>20 deg pitch); student table averages eligible sessions only
+sessions_review.csv,face_absent_share,float (0-1),Proportion of classifiable time with no face detected (seat absence); strictly 0 when total_idle_seconds == 0
+sessions_review.csv,gaze_away_plus_down_share,float (0-1),Combined off-screen or downward gaze share (gaze_away_share + gaze_down_share)
+sessions_review.csv,posture_p1_share,float (0-1),Posture P1 share (head flexion >20 deg)
+sessions_review.csv,posture_p2_share,float (0-1),Posture P2 share (slouch / neck-to-shoulder drop >20%)
+sessions_review.csv,posture_p3_share,float (0-1),Posture P3 share (lateral shoulder lean >10 deg)
+sessions_review.csv,posture_p4_share,float (0-1),Posture P4 share (hand on face / chin resting)
+sessions_review.csv,posture_p5_share,float (0-1),Posture P5 share (trunk rotation / shoulder width drop >25%)
+sessions_review.csv,posture_p6f_share,float (0-1),"Posture P6f share (leaning close to screen, IPD +20%; non-ergonomic distance cue)"
+sessions_review.csv,posture_p6b_share,float (0-1),"Posture P6b share (leaning back from screen, IPD -20%; non-ergonomic distance cue)"
+sessions_review.csv,posture_any_share,float (0-1),Proportion of time in any ergonomic posture flag P1-P5 (validated against component bounds)
+sessions_review.csv,posture_component_or_any_missing,int (0/1),1 if any posture component or P_any is missing
+sessions_review.csv,posture_any_outside_component_bounds,int (0/1),1 if P_any violates ergonomic P1-P5 component bounds
+sessions_review.csv,source_is_synthetic,int (1),"Always 1 (trace-conditioned synthetic Gaze/Posture cohort, NOT empirical webcam recordings)"
+sessions_review.csv,dataset_name,string,Always moodle_gp
+sessions_review.csv,source_data_label,string,Always synthetic_cohort_gp
+sessions_review.csv,capture_verification,string,Always unverified (indicates synthetic generation rather than verified live webcam capture)
+students_quality.csv,synthetic_student_id,string,Pseudonymized synthetic learner ID (sgp_0001 to sgp_0335; separate key space from public quiz student_id)
+students_quality.csv,synthetic_course_code,string,Course code (INT1319 or MUL13151)
+students_quality.csv,n_sessions,int,Total graded quiz sessions for this learner
+students_quality.csv,sessions_with_source_course_order_mismatch,int,Count of learner sessions with source_course_order_differs == 1
+students_quality.csv,sessions_with_repeated_source_course_order,int,Count of learner sessions with source_course_order_repeated == 1
+students_quality.csv,sessions_overlapping_a_previous_session,int,Count of learner sessions overlapping an earlier open attempt
+students_quality.csv,sessions_with_attempt_number_order_mismatch,int,Count of learner sessions with attempt-number order mismatch
+students_quality.csv,sessions_with_first_flag_mismatch,int,Count of learner sessions with first-attempt flag mismatch
+students_quality.csv,sessions_with_finish_before_start,int,Count of learner sessions with finish_before_start == 1
+students_quality.csv,sessions_with_source_prior_quiz_count_mismatch,int,Count of learner sessions with prior-quiz count mismatch
+students_quality.csv,sessions_with_missing_posture,int,Count of learner sessions missing posture values
+students_quality.csv,sessions_with_posture_consistency_issue,int,Count of learner sessions violating P_any component bounds
+students_quality.csv,sessions_with_source_revisit_mismatch,int,Count of learner sessions with revisit count mismatch
+students_quality.csv,dataset_name,string,Always moodle_gp
+students_quality.csv,source_data_label,string,Always synthetic_cohort_gp
+students_quality.csv,capture_verification,string,Always unverified (indicates synthetic generation rather than verified live webcam capture)
