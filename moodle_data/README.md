@@ -17,7 +17,7 @@ Nếu một sinh viên chỉ có điểm ở một số bài, các lượt có �
 
 ## Xem Gaze và Posture (Dữ liệu tổng hợp từ mô phỏng khung hình thô)
 
-Mở `sessions_review.csv` (hoặc bản đầy đủ `sessions.csv`) và lọc theo `synthetic_student_id`. Bộ Gaze/Posture này là **dữ liệu tổng hợp (`source_is_synthetic = 1`, `source_data_label = synthetic_cohort_gp`)**, được sinh từ mô phỏng khung hình thô 10 FPS (hiệu chỉnh động học đầu/mắt/chớp mắt từ dữ liệu người thật `R1–R3` và phân loại qua bộ quy tắc `gprules` của Quiz Lab) khớp đúng quy mô **335 hồ sơ (248 có phiên) và 1.974 phiên** trên 14 quiz, cá nhân hoá theo chữ ký hành vi từng người học với tham số gắn kết mất tập trung – điểm số `scenario_rho = 0.35`.
+Mở `sessions_review.csv` (hoặc bản đầy đủ `sessions.csv`) và lọc theo `synthetic_student_id`. Bộ Gaze/Posture này là **dữ liệu tổng hợp (`source_is_synthetic = 1`, `source_data_label = synthetic_cohort_gp`)**, được sinh từ mô phỏng khung hình thô 10 FPS (hiệu chỉnh động học đầu/mắt/chớp mắt từ dữ liệu người thật `R1–R3` và phân loại qua bộ quy tắc `gprules` của Quiz Lab), **neo trực tiếp vào đúng mốc thời gian từng sự kiện tương tác HCI thô trên Moodle** (`36.912` sự kiện click/xem/lưu trên `1.974` phiên — khoá nhìn màn hình quanh mỗi cú click, chỉ cho phép rời ghế trong khoảng lặng thật `>=30s`) khớp đúng quy mô **335 hồ sơ (248 có phiên) và 1.974 phiên** trên 14 quiz, với 8 chữ ký hành vi cá nhân hoá và tham số `scenario_rho = 0.35`.
 
 - Trong mỗi hồ sơ và học phần, `session_order_in_course` là thứ tự theo thời điểm bắt đầu.
 - Các cột `gaze_away_share`, `gaze_down_share`, `face_absent_share`, `gaze_away_plus_down_share` là tỷ lệ ánh mắt; các cột `posture_p1_share`..`posture_p6b_share` và `posture_any_share` là tỷ lệ tư thế.
