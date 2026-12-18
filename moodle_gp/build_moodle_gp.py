@@ -1,0 +1,166 @@
+"""Build the Moodle Gaze/Posture review tables while retaining source provenance."""
+
+import argparse
+import json
+from pathlib import Path
+
+import pandas as pd
+
+POSTURE_FIELDS = ["P_P1", "P_P2", "P_P3", "P_P4", "P_P5", "P_P6f", "P_P6b"]
+GAZE_FIELDS = {
+    "G_away": "gaze_away_share",
+    "G_down": "gaze_down_share",
+    "G_absent": "face_absent_share",
+    "G_total": "gaze_away_or_down_share",
+}
+POSTURE_NAMES = {name: f"posture_{name[2:].lower()}_share" for name in POSTURE_FIELDS}
+DROP_SOURCE_KEYS = ["donor_id", "kinematics_donor_id", "click_donor_id", "has_webcam_gp"]
+ROUNDING_TOLERANCE = 0.001
+DATASET_NAME = "moodle_gp"
+
+
+def normalize(students, sessions):
+    for frame, key in [(students, "student_id"), (sessions, "session_key")]:
+        if (not frame[key].is_unique or frame[key].isna().any()
+                or not frame["is_synthetic"].eq(1).all()
+                or not frame["data_source"].eq("synthetic_cohort_gp").all()):
+            raise ValueError(f"Unexpected provenance or duplicate/missing {key}")
+    if not set(sessions["student_id"]).issubset(students["student_id"]):
+        raise ValueError("Some synthetic sessions lack a synthetic student")
+    if sessions.duplicated(["student_id", "quiz_id", "attempt_number"]).any():
+        raise ValueError("Synthetic attempt numbers are not unique within student and quiz")
+
+    student_ids = {item: f"sgp_{index:04d}" for index, item in enumerate(sorted(students["student_id"]), 1)}
+    session_ids = {item: f"sgx_{index:06d}" for index, item in enumerate(sorted(sessions["session_key"]), 1)}
+    students = students.sort_values("student_id").copy()
+    sessions = sessions.sort_values(["student_id", "session_order_in_course", "session_key"]).copy()
+    source_course = students.set_index("student_id")["course_code"]
+    if not sessions["student_id"].map(source_course).eq(sessions["course_code"]).all():
+        raise ValueError("Synthetic student and session course codes disagree")
+    start = pd.to_datetime(sessions["started_iso"], errors="raise")
+    finish = pd.to_datetime(sessions["completed_iso"], errors="raise")
+    time_reversed_count = int((finish < start).sum())
+
+    parts = sessions[POSTURE_FIELDS]
+    posture_missing = parts.isna().any(axis=1) | sessions["P_any"].isna()
+    posture_outside = (~posture_missing) & (
+        sessions["P_any"].lt(parts.max(axis=1) - ROUNDING_TOLERANCE)
+        | sessions["P_any"].gt(parts.sum(axis=1) + ROUNDING_TOLERANCE)
+        | ~sessions["P_any"].between(0, 1)
+        | ~parts.apply(lambda col: col.between(0, 1)).all(axis=1)
+    )
+    gaze_valid = sessions[list(GAZE_FIELDS)].apply(lambda col: col.between(0, 1)).all(axis=1)
+    gaze_valid &= sessions["G_total"].sub(sessions["G_away"] + sessions["G_down"]).abs().le(ROUNDING_TOLERANCE)
+    frame_eligible = sessions["include_main"].eq(1)
+
+    sessions["student_id"] = sessions["student_id"].map(student_ids)
+    sessions["session_key"] = sessions["session_key"].map(session_ids)
+    sessions["quiz_id"] = "sim_" + sessions["quiz_id"].str.lower()
+    sessions["posture_component_or_any_missing"] = posture_missing.astype(int)
+    sessions["posture_any_outside_component_bounds"] = posture_outside.astype(int)
+    sessions["posture_any_share"] = sessions["P_any"].where(~(posture_outside | posture_missing))
+    sessions["eligible_gaze_analysis"] = (gaze_valid & frame_eligible).astype(int)
+    sessions["eligible_posture_any_analysis"] = (frame_eligible & sessions["posture_any_share"].notna()).astype(int)
+    page_revisits = sessions["n_page_views"] - sessions["n_unique_pages"]
+    sessions["simulated_page_revisits_from_view_counts"] = page_revisits
+    sessions["page_revisit_source_mismatch"] = page_revisits.ne(sessions["n_questions_revisited"]).astype(int)
+    latent_names = {col: col.replace("true_", "simulated_truth_", 1) for col in sessions if col.startswith("true_")}
+    sessions = sessions.drop(columns=[
+        *DROP_SOURCE_KEYS, "moodle_attempt_id", "quiz_cmid", "consented", "log_matched", "started_iso", "completed_iso",
+    ]).rename(columns={
+        **GAZE_FIELDS, **POSTURE_NAMES, **latent_names,
+        "student_id": "simulated_student_id", "session_key": "simulated_session_id",
+        "course_code": "simulated_course_code", "quiz_id": "simulated_quiz_code",
+        "quiz_score": "simulated_quiz_score", "quiz_max_score": "simulated_quiz_max_score",
+        "include_main": "source_frame_quality_eligible", "P_any": "posture_any_share_source",
+        "n_questions_revisited": "simulated_page_revisits_source",
+    })
+
+    students["student_id"] = students["student_id"].map(student_ids)
+    students = students.drop(columns=DROP_SOURCE_KEYS).rename(columns={
+        **GAZE_FIELDS, **POSTURE_NAMES,
+        "student_id": "simulated_student_id", "course_code": "simulated_course_code",
+        "active": "has_simulated_sessions", "P_any": "posture_any_share_source",
+    })
+    grouped = sessions.groupby("simulated_student_id")
+    actual = students["simulated_student_id"].map(grouped.size()).fillna(0).astype(int)
+    first = students["simulated_student_id"].map(grouped["is_first_attempt"].sum()).fillna(0).astype(int)
+    if (not actual.eq(students["n_sessions"]).all() or not first.eq(students["n_first_attempts"]).all()
+            or not actual.gt(0).astype(int).eq(students["has_simulated_sessions"]).all()):
+        raise ValueError("Synthetic student rollups disagree with the session table")
+    for col in ("eligible_gaze_analysis", "eligible_posture_any_analysis"):
+        students[f"{col}_session_count"] = students["simulated_student_id"].map(grouped[col].sum()).fillna(0).astype(int)
+    eligible_posture = sessions.loc[sessions["eligible_posture_any_analysis"].eq(1)]
+    mean_posture = eligible_posture.groupby("simulated_student_id")["posture_any_share"].mean()
+    students["posture_any_mean_share_in_eligible_sessions"] = students["simulated_student_id"].map(mean_posture).round(6)
+    for frame in (students, sessions):
+        frame["dataset_name"] = DATASET_NAME
+    audit = {
+        "dataset_name": DATASET_NAME,
+        "students": len(students),
+        "students_with_sessions": int(actual.gt(0).sum()),
+        "students_without_sessions": int(actual.eq(0).sum()),
+        "sessions": len(sessions),
+        "first_sessions": int(sessions["is_first_attempt"].sum()),
+        "retakes": int(sessions["is_first_attempt"].eq(0).sum()),
+        "scenario_rho_values": sorted(sessions["scenario_rho"].unique().tolist()),
+        "sessions_with_invalid_gaze_components": int((~gaze_valid).sum()),
+        "sessions_without_prior_simulated_score": int(sessions["prior_quiz_mean_score"].isna().sum()),
+        "sessions_with_missing_posture_component_or_any": int(posture_missing.sum()),
+        "complete_sessions_with_posture_any_outside_component_bounds": int(posture_outside.sum()),
+        "sessions_failing_source_frame_quality": int((~frame_eligible).sum()),
+        "sessions_with_source_revisit_mismatch": int(sessions["page_revisit_source_mismatch"].sum()),
+        "sessions_with_finish_before_start": time_reversed_count,
+        "eligible_gaze_sessions": int(sessions["eligible_gaze_analysis"].sum()),
+        "eligible_posture_any_sessions": int(sessions["eligible_posture_any_analysis"].sum()),
+        "first_eligible_gaze_sessions": int(sessions.loc[sessions["is_first_attempt"].eq(1), "eligible_gaze_analysis"].sum()),
+        "first_eligible_posture_any_sessions": int(sessions.loc[sessions["is_first_attempt"].eq(1), "eligible_posture_any_analysis"].sum()),
+        "posture_any_audit_rounding_tolerance": ROUNDING_TOLERANCE,
+    }
+    return students, sessions, audit
+
+
+def measurement_review(students, sessions):
+    physiology = [*GAZE_FIELDS.values(), *POSTURE_NAMES.values()]
+    student_columns = [
+        "simulated_student_id", "simulated_course_code", "has_simulated_sessions", "n_sessions",
+        "eligible_gaze_analysis_session_count", "eligible_posture_any_analysis_session_count",
+        *physiology, "posture_any_mean_share_in_eligible_sessions", "is_synthetic",
+    ]
+    session_columns = [
+        "simulated_session_id", "simulated_student_id", "simulated_course_code", "attempt_number",
+        "classifiable_ratio", "source_frame_quality_eligible", "eligible_gaze_analysis",
+        "eligible_posture_any_analysis", *physiology, "posture_any_share",
+        "posture_component_or_any_missing", "posture_any_outside_component_bounds", "is_synthetic",
+    ]
+    review_names = {"gaze_away_or_down_share": "gaze_away_plus_down_share", "is_synthetic": "source_is_synthetic"}
+    student_review = students.loc[:, student_columns].rename(columns=review_names)
+    session_review = sessions.loc[:, session_columns].rename(columns=review_names)
+    for table in (student_review, session_review):
+        table["dataset_name"] = DATASET_NAME
+        table["source_data_label"] = "synthetic_cohort_gp"
+        table["capture_verification"] = "unverified"
+    return student_review, session_review
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--students", type=Path, required=True)
+    parser.add_argument("--sessions", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    students, sessions, audit = normalize(pd.read_csv(args.students), pd.read_csv(args.sessions))
+    args.output.mkdir(parents=True, exist_ok=True)
+    students.to_csv(args.output / "moodle_gp_students_clean.csv", index=False, encoding="utf-8-sig")
+    sessions.to_csv(args.output / "moodle_gp_sessions_clean.csv", index=False, encoding="utf-8-sig")
+    student_review, session_review = measurement_review(students, sessions)
+    student_review.to_csv(args.output / "moodle_gp_students_review.csv", index=False, encoding="utf-8-sig")
+    session_review.to_csv(args.output / "moodle_gp_sessions_review.csv", index=False, encoding="utf-8-sig")
+    audit["webcam_capture_verification"] = "unverified"
+    audit["source_data_label"] = "synthetic_cohort_gp"
+    (args.output / "quality_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(audit, indent=2))
+
+
+if __name__ == "__main__":
+    main()

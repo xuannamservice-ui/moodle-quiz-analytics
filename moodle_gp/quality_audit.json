@@ -1,0 +1,26 @@
+{
+  "dataset_name": "moodle_gp",
+  "students": 413,
+  "students_with_sessions": 290,
+  "students_without_sessions": 123,
+  "sessions": 2316,
+  "first_sessions": 1716,
+  "retakes": 600,
+  "scenario_rho_values": [
+    0.3
+  ],
+  "sessions_with_invalid_gaze_components": 0,
+  "sessions_without_prior_simulated_score": 401,
+  "sessions_with_missing_posture_component_or_any": 12,
+  "complete_sessions_with_posture_any_outside_component_bounds": 752,
+  "sessions_failing_source_frame_quality": 2,
+  "sessions_with_source_revisit_mismatch": 1802,
+  "sessions_with_finish_before_start": 0,
+  "eligible_gaze_sessions": 2314,
+  "eligible_posture_any_sessions": 1551,
+  "first_eligible_gaze_sessions": 1714,
+  "first_eligible_posture_any_sessions": 1136,
+  "posture_any_audit_rounding_tolerance": 0.001,
+  "webcam_capture_verification": "unverified",
+  "source_data_label": "synthetic_cohort_gp"
+}
