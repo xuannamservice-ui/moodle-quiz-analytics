@@ -8,11 +8,11 @@ Dữ liệu đến từ export Moodle thực tế. Webcam, gaze/posture, khảo 
 
 | Tệp | Dòng | Mỗi dòng đại diện cho |
 |---|---:|---|
-| [real_quiz_attempts.csv](public_data/real_quiz_attempts.csv) | 1.974 | Một lượt quiz có điểm, gộp cả hai môn |
-| [real_students.csv](public_data/real_students.csv) | 248 | Một sinh viên có ít nhất một lượt có điểm |
-| [real_quizzes.csv](public_data/real_quizzes.csv) | 14 | Một quiz tự động chấm trong phạm vi |
-| [real_courses.csv](public_data/real_courses.csv) | 2 | Một học phần |
-| [real_coverage_summary.csv](public_data/real_coverage_summary.csv) | 3 | Độ phủ theo từng môn và theo sinh viên duy nhất khi gộp |
+| [quiz_attempts.csv](public_data/quiz_attempts.csv) | 1.974 | Một lượt quiz có điểm, gộp cả hai môn |
+| [students.csv](public_data/students.csv) | 248 | Một sinh viên có ít nhất một lượt có điểm |
+| [quizzes.csv](public_data/quizzes.csv) | 14 | Một quiz tự động chấm trong phạm vi |
+| [courses.csv](public_data/courses.csv) | 2 | Một học phần |
+| [coverage_summary.csv](public_data/coverage_summary.csv) | 3 | Độ phủ theo từng môn và theo sinh viên duy nhất khi gộp |
 | [manifest.json](public_data/manifest.json) | — | Số dòng, số cột và SHA-256 sau chuẩn hóa xuống dòng LF |
 
 Dùng `attempt_id` làm khóa chính của bảng lượt làm. Ghép bảng sinh viên bằng `student_id`, bảng quiz bằng `quiz_id`, và bảng học phần bằng `course_code`. CSV dùng UTF-8 có BOM để mở bằng Excel. Cột và đơn vị được mô tả trong [từ điển dữ liệu](data_dictionary.csv).
@@ -22,8 +22,8 @@ from pathlib import Path
 import pandas as pd
 
 data = Path("public_data")
-attempts = pd.read_csv(data / "real_quiz_attempts.csv")
-quizzes = pd.read_csv(data / "real_quizzes.csv")
+attempts = pd.read_csv(data / "quiz_attempts.csv")
+quizzes = pd.read_csv(data / "quizzes.csv")
 first_student_submissions = attempts.loc[
     attempts["is_first_graded_attempt"].eq(1)
     & attempts["submission_type"].eq("student")
@@ -60,7 +60,7 @@ Tất cả 1.482 cặp sinh viên–quiz có điểm trong gradebook đều có 
 
 Trong 1.974 lượt có điểm, **109 lượt mở hơn 1 giờ**, 68 lượt hơn 1 ngày và dài nhất khoảng 55,2 ngày. Có **17 lượt mở tối đa 10 giây**, gồm 3 lượt dưới 10 giây đạt điểm 10. Đó là tín hiệu cần kiểm tra cấu hình quiz, quyền làm lại và lịch đóng; thời gian mở dài có thể phản ánh thời gian bỏ tab. Điểm nguồn được giữ nguyên. Phân tích độ nhạy loại các lượt mở trên 1 giờ hoặc có thời lượng hoạt động ước tính dưới 60 giây.
 
-Trong bản nội bộ, mở `real_student_coverage.csv` để lọc theo sinh viên–học phần. Lọc `graded_attempt_count_in_export == 0` để tìm những người chưa có điểm thuộc phạm vi, hoặc lọc các cột `attempts_with_*` để xem thiếu miền dữ liệu nào. Cột `source_student_code` nối về mã giả trong export được cấp quyền. Bảng `real_attempt_review.csv` lập danh sách các lượt tự nộp, cực ngắn hoặc mở trên 1 giờ cho rà soát nội bộ. Hai bảng này chứa thông tin liên kết chi tiết và được lưu ở thư mục nghiên cứu cục bộ.
+Trong bản nội bộ, mở `student_coverage.csv` để lọc theo sinh viên–học phần. Lọc `graded_attempt_count_in_export == 0` để tìm những người chưa có điểm thuộc phạm vi, hoặc lọc các cột `attempts_with_*` để xem thiếu miền dữ liệu nào. Cột `source_student_code` nối về mã giả trong export được cấp quyền. Bảng `attempt_review.csv` lập danh sách các lượt tự nộp, cực ngắn hoặc mở trên 1 giờ cho rà soát nội bộ. Hai bảng này chứa thông tin liên kết chi tiết và được lưu ở thư mục nghiên cứu cục bộ.
 
 ## Kết quả phân tích
 
@@ -82,10 +82,10 @@ Chạy các lệnh dưới đây từ thư mục chứa hướng dẫn này bằ
 ```powershell
 python -m pip install -r requirements.txt
 $moodleSource = 'C:\duong-dan-rieng\moodle-exports'
-$moodlePrivate = Join-Path $env:LOCALAPPDATA 'ChiHuongData\moodle_real_data'
-python build_real_data.py --source $moodleSource --output "$moodlePrivate\dataset" --key-file "$moodlePrivate\pseudonym.key" --audit quality_audit.json
-python analyze_real_data.py --data "$moodlePrivate\dataset" --output analysis_results.json
-python publish_real_data.py --data "$moodlePrivate\dataset" --audit quality_audit.json --release-key "$moodlePrivate\public_release.key" --output public_data
+$moodlePrivate = Join-Path $env:LOCALAPPDATA 'ChiHuongData\moodle_data\quiz'
+python build_quiz_data.py --source $moodleSource --output "$moodlePrivate\dataset" --key-file "$moodlePrivate\pseudonym.key" --audit quality_audit.json
+python analyze_quiz_data.py --data "$moodlePrivate\dataset" --output analysis_results.json
+python publish_quiz_data.py --data "$moodlePrivate\dataset" --audit quality_audit.json --release-key "$moodlePrivate\public_release.key" --output public_data
 ```
 
 Giữ export Moodle và hai khóa trong thư mục riêng. Công thức mô hình dùng điểm và dấu vết thực nghiệm. Phân tích hiện có hai môn trong một trường và một học kỳ.

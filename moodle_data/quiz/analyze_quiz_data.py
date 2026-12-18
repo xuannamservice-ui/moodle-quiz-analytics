@@ -227,7 +227,7 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    all_attempts = pd.read_csv(args.data / "real_quiz_attempts.csv", encoding="utf-8-sig")
+    all_attempts = pd.read_csv(args.data / "quiz_attempts.csv", encoding="utf-8-sig")
     all_first = all_attempts.loc[all_attempts["is_first_graded_attempt"].eq(1)]
     first = all_first.loc[all_first["submission_type"].eq("student")]
     by_course = {course: part for course, part in first.groupby("course_code")}

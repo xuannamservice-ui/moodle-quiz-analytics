@@ -224,13 +224,13 @@ def main():
     args = parser.parse_args()
     students, sessions, audit = normalize(pd.read_csv(args.students), pd.read_csv(args.sessions))
     args.output.mkdir(parents=True, exist_ok=True)
-    students.to_csv(args.output / "moodle_gp_students_clean.csv", index=False, encoding="utf-8-sig")
-    sessions.to_csv(args.output / "moodle_gp_sessions_clean.csv", index=False, encoding="utf-8-sig")
+    students.to_csv(args.output / "students.csv", index=False, encoding="utf-8-sig")
+    sessions.to_csv(args.output / "sessions.csv", index=False, encoding="utf-8-sig")
     student_review, session_review = measurement_review(students, sessions)
-    student_review.to_csv(args.output / "moodle_gp_students_review.csv", index=False, encoding="utf-8-sig")
-    session_review.to_csv(args.output / "moodle_gp_sessions_review.csv", index=False, encoding="utf-8-sig")
+    student_review.to_csv(args.output / "students_review.csv", index=False, encoding="utf-8-sig")
+    session_review.to_csv(args.output / "sessions_review.csv", index=False, encoding="utf-8-sig")
     student_quality_review(students, sessions).to_csv(
-        args.output / "moodle_gp_students_quality.csv", index=False, encoding="utf-8-sig"
+        args.output / "students_quality.csv", index=False, encoding="utf-8-sig"
     )
     audit["webcam_capture_verification"] = "unverified"
     audit["source_data_label"] = "synthetic_cohort_gp"

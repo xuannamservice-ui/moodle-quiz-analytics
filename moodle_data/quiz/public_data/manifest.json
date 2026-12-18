@@ -1,25 +1,25 @@
 {
-  "real_quiz_attempts.csv": {
+  "quiz_attempts.csv": {
     "rows": 1974,
     "columns": 13,
     "sha256_utf8_lf": "ec69d3898dec06737c55402e41adcc7acd01d7544d2540f118ac4c22cf56a0ee"
   },
-  "real_students.csv": {
+  "students.csv": {
     "rows": 248,
     "columns": 4,
     "sha256_utf8_lf": "b67e17e313801bc1aa15239d88cc4a8a42078ae4be977f0270a5bb6a2ec1e252"
   },
-  "real_courses.csv": {
+  "courses.csv": {
     "rows": 2,
     "columns": 2,
     "sha256_utf8_lf": "ebe9a5b4a82d0624ba751371799ae2eeed37591dbbae5e7e4d1fc3ae7e27e976"
   },
-  "real_quizzes.csv": {
+  "quizzes.csv": {
     "rows": 14,
     "columns": 4,
     "sha256_utf8_lf": "a7364576e60e3577af8f1b2848966355bf0cb3a10dd92095a1790ed4d3f37fa0"
   },
-  "real_coverage_summary.csv": {
+  "coverage_summary.csv": {
     "rows": 3,
     "columns": 14,
     "sha256_utf8_lf": "09a028b821635637a33f00ec0f9d33e144713b75ad66b8390f7029691d78b0ca"

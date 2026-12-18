@@ -731,8 +731,8 @@ def main():
     }
     args.output.mkdir(parents=True, exist_ok=True)
     for name, frame in zip(("quiz_attempts", "students", "courses", "quizzes", "student_coverage"), frames):
-        frame.to_csv(args.output / f"real_{name}.csv", index=False, encoding="utf-8-sig")
-    review_attempts(attempts).to_csv(args.output / "real_attempt_review.csv", index=False, encoding="utf-8-sig")
+        frame.to_csv(args.output / f"{name}.csv", index=False, encoding="utf-8-sig")
+    review_attempts(attempts).to_csv(args.output / "attempt_review.csv", index=False, encoding="utf-8-sig")
     args.audit.parent.mkdir(parents=True, exist_ok=True)
     args.audit.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in audit.items() if key != "source_csv_sha256"},

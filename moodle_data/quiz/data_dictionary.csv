@@ -1,0 +1,122 @@
+﻿release,table,column,data_type,nullable,definition
+public,courses.csv,course_code,string,0,Khóa và mã học phần chính thức
+public,courses.csv,course_title,string,0,Tên học phần theo danh mục nguồn
+public,coverage_summary.csv,scope,string,0,"M? m?n, ho?c all_courses ?? ??m sinh vi?n duy nh?t khi g?p."
+public,coverage_summary.csv,affirmative_students,integer,0,S? sinh vi?n ghi nh?n ??ng ?.
+public,coverage_summary.csv,student_course_memberships,integer,0,S? c?p sinh vi?n?m?n c? ??ng ?.
+public,coverage_summary.csv,no_course_log_students,integer,0,S? sinh vi?n kh?ng c? s? ki?n trong log c?a ph?m vi.
+public,coverage_summary.csv,no_in_scope_auto_graded_quiz_log_students,integer,0,S? sinh vi?n kh?ng c? s? ki?n thu?c phi?n quiz t? ??ng ch?m trong ph?m vi.
+public,coverage_summary.csv,no_numeric_auto_grade_students,integer,0,S? sinh vi?n ch?a c? ?i?m quiz t? ??ng ch?m trong ph?m vi.
+public,coverage_summary.csv,graded_students_without_linked_attempt,integer,0,S? sinh vi?n c? ?i?m nh?ng kh?ng c? l??t n?o gh?p log.
+public,coverage_summary.csv,linked_students,integer,0,S? sinh vi?n c? ?t nh?t m?t l??t gh?p log.
+public,coverage_summary.csv,no_pre_quiz_resource_view_among_linked_students,integer,0,S? sinh vi?n c? l??t gh?p log nh?ng ch?a c? l??t m? t?i nguy?n tr??c quiz.
+public,coverage_summary.csv,no_prior_grade_among_linked_students,integer,0,S? sinh vi?n c? l??t gh?p log nh?ng ch?a c? ?i?m l?ch s? l??t ??u.
+public,coverage_summary.csv,no_page_transition_among_linked_students,integer,0,S? sinh vi?n c? l??t gh?p log nh?ng ch?a c? ?? hai l??t xem trang trong b?t k? phi?n n?o.
+public,coverage_summary.csv,student_course_memberships_with_all_in_scope_quizzes_graded,integer,0,S? c?p sinh vi?n?m?n c? ?i?m ? t?t c? quiz trong ph?m vi.
+public,coverage_summary.csv,quiz_slots_without_grade_among_graded_memberships,integer,0,S? ? sinh vi?n?quiz tr?ng ? c?c c?p sinh vi?n?m?n ?? c? ?t nh?t m?t ?i?m.
+public,coverage_summary.csv,quiz_slots_in_scope_among_graded_memberships,integer,0,T?ng s? ? sinh vi?n?quiz trong c?c c?p sinh vi?n?m?n ?? c? ?t nh?t m?t ?i?m.
+public,quiz_attempts.csv,attempt_id,string,0,Kh?a l??t l?m m? gi? ch? d?ng cho g?i c?ng khai.
+public,quiz_attempts.csv,student_id,string,0,Kh?a sinh vi?n m? gi? ch? d?ng cho g?i c?ng khai.
+public,quiz_attempts.csv,course_code,string,0,Kh?a h?c ph?n.
+public,quiz_attempts.csv,quiz_id,string,0,Kh?a quiz.
+public,quiz_attempts.csv,is_first_graded_attempt,integer,0,B?ng 1 n?u l? l??t ho?n t?t c? ?i?m ??u ti?n trong c?ng quiz.
+public,quiz_attempts.csv,submission_type,string,0,student n?u do sinh vi?n n?p v? system_scheduled n?u Moodle CLI n?p.
+public,quiz_attempts.csv,quiz_score_0_10,float,0,?i?m Moodle quy v? thang 0?10.
+public,quiz_attempts.csv,active_time_band_seconds,string,0,"Nh?m gi?y ho?t ??ng ??c t?nh 0_59, 60_299 ho?c 300_plus."
+public,quiz_attempts.csv,quiz_event_count_band,string,0,"Nh?m s? s? ki?n 0_9, 10_39 ho?c 40_plus."
+public,quiz_attempts.csv,page_revisit_count_band,string,0,"Nh?m s? l??t quay l?i trang 0, 1_4 ho?c 5_plus."
+public,quiz_attempts.csv,has_pre_quiz_resource_view,integer,1,B?ng 1 n?u c? l??t m? t?i nguy?n tr??c quiz. Tr?ng khi kh?ng c? c?a s? quan s?t.
+public,quiz_attempts.csv,has_prior_first_quiz_grade,integer,0,B?ng 1 n?u c? l?ch s? ?i?m l??t ??u c?a quiz tr??c.
+public,quiz_attempts.csv,has_page_transition,integer,0,B?ng 1 n?u c? ?t nh?t hai l??t xem trang.
+public,quizzes.csv,quiz_id,string,0,Khóa quiz chuẩn hóa
+public,quizzes.csv,course_code,string,0,Khóa liên kết sang bảng học phần
+public,quizzes.csv,quiz_title,string,0,Tên quiz Moodle gốc bằng tiếng Việt
+public,quizzes.csv,quiz_type,string,0,"Nhóm quiz trong danh mục nguồn: practice, revision, mock_exam hoặc final_exam"
+public,students.csv,student_id,string,0,Kh?a sinh vi?n m? gi? ch? d?ng cho g?i c?ng khai.
+public,students.csv,analyzed_course_count,integer,0,S? m?n c? ?t nh?t m?t l??t gh?p log.
+public,students.csv,linked_attempt_count,integer,0,T?ng s? l??t c? ?i?m gh?p log.
+public,students.csv,first_graded_attempt_count,integer,0,T?ng s? l??t ??u c? ?i?m.
+private,attempt_review.csv,attempt_id,string,0,Kh?a l??t l?m n?i b?.
+private,attempt_review.csv,student_id,string,0,Kh?a sinh vi?n n?i b?.
+private,attempt_review.csv,course_code,string,0,M? h?c ph?n.
+private,attempt_review.csv,quiz_id,string,0,M? quiz.
+private,attempt_review.csv,wall_seconds,integer,0,Th?i gian m? theo log t?nh b?ng gi?y.
+private,attempt_review.csv,quiz_score_0_10,float,0,?i?m Moodle tr?n thang 0?10.
+private,attempt_review.csv,system_scheduled,boolean,0,B?ng True n?u Moodle CLI n?p t? ??ng.
+private,attempt_review.csv,wall_over_one_hour,boolean,0,B?ng True n?u th?i gian m? tr?n m?t gi?.
+private,attempt_review.csv,wall_at_most_ten_seconds,boolean,0,B?ng True n?u th?i gian m? t?i ?a m??i gi?y.
+private,attempt_review.csv,perfect_score_with_wall_under_ten_seconds,boolean,0,B?ng True n?u ??t ?i?m 10 v? th?i gian m? d??i m??i gi?y.
+private,courses.csv,course_code,string,0,Khóa và mã học phần chính thức
+private,courses.csv,course_title,string,0,Tên học phần theo danh mục nguồn
+private,quiz_attempts.csv,attempt_id,string,0,Khóa lượt làm đã mã giả bằng HMAC
+private,quiz_attempts.csv,student_id,string,0,Khóa sinh viên đã mã giả và dùng chung giữa hai môn
+private,quiz_attempts.csv,course_code,string,0,Mã học phần chính thức
+private,quiz_attempts.csv,quiz_id,string,0,Khóa quiz chuẩn hóa về chữ thường và snake_case
+private,quiz_attempts.csv,study_week,integer,0,"Tuần tương đối tính từ ngày bắt đầu sớm nhất trong mẫu giữ lại của cả hai môn, bắt đầu từ 1"
+private,quiz_attempts.csv,graded_attempt_number,integer,0,"Số thứ tự lượt đã hoàn tất và có điểm trong cùng cặp sinh viên–quiz, tính trước khi loại lượt"
+private,quiz_attempts.csv,is_first_graded_attempt,integer,0,Bằng 1 nếu là lượt hoàn tất có điểm đầu tiên của sinh viên ở quiz. các lượt sau giữ nguyên thứ tự gốc
+private,quiz_attempts.csv,grade_log_match_method,string,0,"Gh?p theo ph?t b?t ??u v? n?p, theo ph?t c?ng th?i l??ng ch?nh x?c, ho?c theo quy t?c CLI tr? m?t ph?t."
+private,quiz_attempts.csv,submission_type,string,0,Ngu?n n?p student ho?c system_scheduled; other_actor d?nh cho actor kh?c n?u c?.
+private,quiz_attempts.csv,quiz_score_0_10,float,0,Điểm thực trong export quiz quy về thang 0–10
+private,quiz_attempts.csv,wall_seconds,integer,0,Giây thực từ sự kiện bắt đầu đến sự kiện nộp
+private,quiz_attempts.csv,active_gap_capped_seconds,integer,0,"Tổng giây giữa các sự kiện trong phiên do sinh viên thực hiện, giới hạn từng khoảng ở 300 giây"
+private,quiz_attempts.csv,quiz_event_count,integer,0,"Số lượt bắt đầu, xem trang, cập nhật, tự lưu, xem tổng kết và nộp do sinh viên ghi nhận trong log"
+private,quiz_attempts.csv,page_view_count,integer,0,Số sự kiện xem trang của lượt làm
+private,quiz_attempts.csv,unique_page_count,integer,0,Số trang khác nhau đã xem
+private,quiz_attempts.csv,page_revisit_count,integer,0,Số lượt xem trang trừ số trang khác nhau đã xem
+private,quiz_attempts.csv,answer_update_event_count,integer,0,Số sự kiện Quiz attempt updated
+private,quiz_attempts.csv,autosave_event_count,integer,0,Số sự kiện Quiz attempt auto-saved
+private,quiz_attempts.csv,quiz_event_rate_per_min,float,0,Số sự kiện trên phút thời lượng có chặn khoảng trống. mẫu số tối thiểu 10 giây
+private,quiz_attempts.csv,idle_gap_count_30_to_1800s,integer,0,"Số khoảng giữa hai sự kiện dài 30–1.800 giây, gồm hai đầu"
+private,quiz_attempts.csv,idle_gap_seconds_30_to_1800s,integer,0,"Tổng giây của các khoảng dài 30–1.800 giây, gồm hai đầu"
+private,quiz_attempts.csv,gap_count_over_1800s,integer,0,Số khoảng giữa hai sự kiện dài trên 1.800 giây
+private,quiz_attempts.csv,active_gap_share_ge_30s,float,1,Phần thời lượng có chặn đến từ các khoảng gốc dài ít nhất 30 giây. trống khi tổng thời lượng bằng 0
+private,quiz_attempts.csv,median_event_gap_seconds,float,1,Trung vị số giây giữa các sự kiện liên tiếp. trống nếu không có khoảng
+private,quiz_attempts.csv,event_gap_burstiness,float,1,(Độ lệch chuẩn tổng thể trừ trung bình) chia (độ lệch chuẩn tổng thể cộng trung bình) của khoảng giữa các sự kiện. trống khi không xác định
+private,quiz_attempts.csv,first_answer_update_relative_time,float,1,Vị trí 0–1 của lần Quiz attempt updated đầu tiên trong thời lượng mở quiz. trống khi không có cập nhật hoặc mẫu số bằng 0 Ch? t?nh cho l??t sinh vi?n t? n?p.
+private,quiz_attempts.csv,answer_updates_first_half_share,float,1,"Tỷ lệ sự kiện Quiz attempt updated có vị trí tương đối dưới 0,5. trống khi không có cập nhật hoặc mẫu số bằng 0 Ch? t?nh cho l??t sinh vi?n t? n?p."
+private,quiz_attempts.csv,answer_updates_final_fifth_share,float,1,"Tỷ lệ sự kiện Quiz attempt updated có vị trí tương đối từ 0,8. trống khi không có cập nhật hoặc mẫu số bằng 0 Ch? t?nh cho l??t sinh vi?n t? n?p."
+private,quiz_attempts.csv,sequential_page_transition_share,float,1,Tỷ lệ cặp xem trang liên tiếp có chỉ số trang tăng đúng 1. trống khi dưới hai lượt xem
+private,quiz_attempts.csv,backward_page_transition_share,float,1,Tỷ lệ cặp xem trang liên tiếp có chỉ số trang giảm. trống khi dưới hai lượt xem
+private,quiz_attempts.csv,nonadjacent_page_transition_share,float,1,Tỷ lệ cặp xem trang liên tiếp cách nhau hơn 1 chỉ số trang. trống khi dưới hai lượt xem
+private,quiz_attempts.csv,page_view_after_summary,integer,0,Bằng 1 nếu có sự kiện xem trang sau lần xem tóm tắt đầu tiên
+private,quiz_attempts.csv,answer_updates_per_unique_page,float,1,Số sự kiện cập nhật câu trả lời chia số trang đã xem. trống nếu không có lượt xem trang
+private,quiz_attempts.csv,pre_quiz_observation_window,integer,0,B?ng 1 n?u ph?t b?t ??u ??n sau ph?t ??ng ? ghi nh?n.
+private,quiz_attempts.csv,pre_video_page_view_count,integer,0,Số sự kiện mở trang Page có nhãn [Video] sau phút đồng ý và trước khi bắt đầu quiz
+private,quiz_attempts.csv,pre_slide_page_view_count,integer,0,Số sự kiện mở trang Page có nhãn [Slide] sau phút đồng ý và trước khi bắt đầu quiz
+private,quiz_attempts.csv,pre_other_page_view_count,integer,0,Số sự kiện mở trang Page khác sau phút đồng ý và trước khi bắt đầu quiz
+private,quiz_attempts.csv,pre_forum_view_count,integer,0,Số lượt mở diễn đàn hoặc xem thảo luận sau phút đồng ý và trước khi bắt đầu quiz
+private,quiz_attempts.csv,pre_resource_view_count,integer,0,Tổng bốn loại lượt xem Page và Forum đã định nghĩa trước quiz
+private,quiz_attempts.csv,pre_resource_active_day_count,integer,0,Số ngày có ít nhất một lượt xem Page hoặc Forum hợp lệ trước quiz
+private,quiz_attempts.csv,student_course_attempt_order,integer,0,Thứ tự theo thời điểm bắt đầu trong các lượt đã giữ lại của sinh viên trong môn
+private,quiz_attempts.csv,prior_graded_attempt_count,integer,0,Số lượt có điểm đã giữ lại và nộp trước giờ bắt đầu lượt hiện tại trong cùng môn
+private,quiz_attempts.csv,prior_graded_attempt_mean_score_0_10,float,1,Trung bình điểm trên các lượt có điểm trước đó đã giữ lại. trống khi số lượt bằng 0
+private,quiz_attempts.csv,prior_first_graded_quiz_count,integer,0,Số quiz trước trong cùng môn chỉ tính lượt đầu có điểm đã giữ lại và nộp trước giờ bắt đầu
+private,quiz_attempts.csv,prior_first_graded_quiz_mean_score_0_10,float,1,Trung bình điểm lượt đầu ở các quiz trước đã giữ lại. trống khi chưa có lịch sử
+private,quizzes.csv,quiz_id,string,0,Khóa quiz chuẩn hóa
+private,quizzes.csv,course_code,string,0,Khóa liên kết sang bảng học phần
+private,quizzes.csv,quiz_title,string,0,Tên quiz Moodle gốc bằng tiếng Việt
+private,quizzes.csv,quiz_type,string,0,"Nhóm quiz trong danh mục nguồn: practice, revision, mock_exam hoặc final_exam"
+private,student_coverage.csv,student_id,string,0,Kh?a sinh vi?n n?i b?.
+private,student_coverage.csv,course_code,string,0,H?c ph?n t??ng ?ng.
+private,student_coverage.csv,has_course_log,integer,0,C? s? ki?n do sinh vi?n ghi nh?n trong log h?c ph?n.
+private,student_coverage.csv,has_in_scope_auto_graded_quiz_log,integer,0,C? s? ki?n thu?c t?p s? ki?n phi?n ? quiz t? ??ng ch?m trong ph?m vi.
+private,student_coverage.csv,auto_graded_quiz_count_in_scope,integer,0,S? quiz t? ??ng ch?m trong ph?m vi ? m?n.
+private,student_coverage.csv,graded_quiz_count_in_export,integer,0,S? quiz t? ??ng ch?m c? ?i?m export.
+private,student_coverage.csv,graded_attempt_count_in_export,integer,0,S? l??t c? ?i?m export tr??c gh?p log.
+private,student_coverage.csv,source_student_code,string,1,M? gi? trong export n?i b? n?u c?.
+private,student_coverage.csv,linked_quiz_count,integer,0,S? quiz c? ?t nh?t m?t l??t gh?p ???c log.
+private,student_coverage.csv,linked_attempt_count,integer,0,S? l??t gh?p ???c ?i?m v? log.
+private,student_coverage.csv,first_graded_attempt_count,integer,0,S? l??t ??u c? ?i?m gh?p ???c ?i?m v? log.
+private,student_coverage.csv,student_submitted_attempt_count,integer,0,S? l??t do sinh vi?n n?p.
+private,student_coverage.csv,attempts_with_pre_quiz_resource_view,integer,0,S? l??t ghi nh?n m? t?i nguy?n tr??c quiz.
+private,student_coverage.csv,attempts_with_prior_grade,integer,0,S? l??t c? ?i?m l?ch s? t? l??t ??u c?a quiz tr??c.
+private,student_coverage.csv,attempts_with_page_transition,integer,0,S? l??t c? ?t nh?t hai l?n xem trang.
+private,student_coverage.csv,quiz_count_without_exported_grade,integer,0,S? quiz trong ph?m vi c?n thi?u ?i?m export.
+private,student_coverage.csv,eligible_course_with_linked_attempt,integer,0,B?ng 1 n?u c?p sinh vi?n?m?n c? ?t nh?t m?t l??t gh?p ???c.
+private,students.csv,student_id,string,0,Khóa sinh viên đã mã giả
+private,students.csv,eligible_course_count,integer,0,S? m?n c? ?t nh?t m?t ph?n h?i ??ng ?.
+private,students.csv,analyzed_course_count,integer,0,Số môn có lượt giữ lại của sinh viên
+private,students.csv,graded_attempt_count_in_export,integer,0,S? l??t c? ?i?m thu?c quiz t? ch?m tr??c gh?p log.
+private,students.csv,linked_attempt_count,integer,0,S? l??t c? ?i?m ?? gh?p ???c log.
+private,students.csv,first_graded_attempt_count,integer,0,Tổng số lượt đầu được giữ lại của sinh viên

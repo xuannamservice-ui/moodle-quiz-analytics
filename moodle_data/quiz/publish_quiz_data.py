@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from build_real_data import load_key, pseudonym
+from build_quiz_data import load_key, pseudonym
 
 
 def bands(values, edges, labels):
@@ -17,10 +17,10 @@ def bands(values, edges, labels):
 
 def write_release(dataset, audit_path, public_key_path, output):
     key = load_key(public_key_path)
-    attempts = pd.read_csv(dataset / "real_quiz_attempts.csv")
-    students = pd.read_csv(dataset / "real_students.csv")
-    courses = pd.read_csv(dataset / "real_courses.csv")
-    quizzes = pd.read_csv(dataset / "real_quizzes.csv")
+    attempts = pd.read_csv(dataset / "quiz_attempts.csv")
+    students = pd.read_csv(dataset / "students.csv")
+    courses = pd.read_csv(dataset / "courses.csv")
+    quizzes = pd.read_csv(dataset / "quizzes.csv")
     audit = json.loads(audit_path.read_text(encoding="utf-8-sig"))
 
     public_attempts = attempts[[
@@ -52,11 +52,11 @@ def write_release(dataset, audit_path, public_key_path, output):
     coverage = pd.DataFrame.from_dict(audit["student_coverage"], orient="index").rename_axis("scope").reset_index()
 
     frames = {
-        "real_quiz_attempts.csv": public_attempts.sort_values("attempt_id"),
-        "real_students.csv": public_students.sort_values("student_id"),
-        "real_courses.csv": courses,
-        "real_quizzes.csv": quizzes,
-        "real_coverage_summary.csv": coverage,
+        "quiz_attempts.csv": public_attempts.sort_values("attempt_id"),
+        "students.csv": public_students.sort_values("student_id"),
+        "courses.csv": courses,
+        "quizzes.csv": quizzes,
+        "coverage_summary.csv": coverage,
     }
     if (not public_attempts["attempt_id"].is_unique
             or not public_students["student_id"].is_unique
