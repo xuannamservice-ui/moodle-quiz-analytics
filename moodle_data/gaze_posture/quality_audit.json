@@ -10,11 +10,11 @@
     0.35
   ],
   "correlations_with_quiz_adjusted_score": {
-    "gaze_away_share": -0.28,
-    "gaze_down_share": 0.0208,
-    "face_absent_share": -0.1212,
-    "gaze_away_or_down_share": -0.1545,
-    "posture_any_share": -0.1359
+    "gaze_away_share": -0.2504,
+    "gaze_down_share": -0.1164,
+    "face_absent_share": -0.071,
+    "gaze_away_or_down_share": -0.2307,
+    "posture_any_share": -0.302
   },
   "sessions_with_invalid_gaze_components": 0,
   "sessions_without_prior_score": 264,
