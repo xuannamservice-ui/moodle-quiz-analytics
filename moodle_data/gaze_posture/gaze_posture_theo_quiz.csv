@@ -1,12 +1,12 @@
 ﻿course_code,quiz_id,first_session_count,gaze_eligible_count,posture_eligible_count,mean_gaze_away_share,mean_gaze_down_share,mean_posture_any_share,source_label,capture_verification
-INT1319,int1319_q1_chuong1,123,122,122,0.0623,0.1777,0.4185,synthetic_cohort_gp,unverified
+INT1319,int1319_q1_chuong1,123,114,114,0.059,0.1843,0.428,synthetic_cohort_gp,unverified
 INT1319,int1319_q2_chuong2,83,83,83,0.0703,0.2017,0.4129,synthetic_cohort_gp,unverified
 INT1319,int1319_q3_chuong3,103,102,102,0.0446,0.1682,0.3928,synthetic_cohort_gp,unverified
-INT1319,int1319_q4_ontap_ck,93,91,91,0.0351,0.1544,0.4578,synthetic_cohort_gp,unverified
+INT1319,int1319_q4_ontap_ck,93,87,87,0.0367,0.1615,0.4348,synthetic_cohort_gp,unverified
 INT1319,int1319_q5_ontap_1,87,86,86,0.0427,0.1495,0.411,synthetic_cohort_gp,unverified
-INT1319,int1319_q6_ontap_2,81,79,79,0.026,0.1348,0.3765,synthetic_cohort_gp,unverified
-INT1319,int1319_q7_thithu_1,79,79,79,0.0385,0.1175,0.3905,synthetic_cohort_gp,unverified
-INT1319,int1319_q8_thithu_2,78,78,78,0.0287,0.1244,0.3961,synthetic_cohort_gp,unverified
+INT1319,int1319_q6_ontap_2,81,78,78,0.0264,0.1365,0.3685,synthetic_cohort_gp,unverified
+INT1319,int1319_q7_thithu_1,79,77,77,0.0395,0.1206,0.4007,synthetic_cohort_gp,unverified
+INT1319,int1319_q8_thithu_2,78,75,75,0.0298,0.1294,0.399,synthetic_cohort_gp,unverified
 MUL13151,mul13151_q1_chuong1,127,125,125,0.0894,0.2419,0.4648,synthetic_cohort_gp,unverified
 MUL13151,mul13151_q2_nghiencuu,120,120,120,0.1906,0.3293,0.5,synthetic_cohort_gp,unverified
 MUL13151,mul13151_q3_pp_nghiencuu,127,126,126,0.0972,0.2167,0.4644,synthetic_cohort_gp,unverified
